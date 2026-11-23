@@ -12,24 +12,27 @@ Empresas y fundadores en Colombia (y con proyección global) que necesitan un eq
 
 ## Product Purpose
 
-CReality Software es una consultora técnica en Bogotá que ofrece desarrollo de software (web, móvil, backoffice) e infraestructura cloud (AWS, GCP, Azure) bajo el mismo equipo. La página tiene por objetivo generar conversaciones y cerrar proyectos — no vender un producto SaaS.
+CReality Software es una consultora y compañía de ingeniería digital de primer nivel en Bogotá (con proyección global) especializada en **desarrollo de software a medida**, **arquitectura de software y sistemas de alta escala**, e **infraestructura cloud y DevOps**, ofreciendo **soluciones a medida con todo integrado**. La página tiene por objetivo generar conversaciones y cerrar proyectos corporativos y de alto impacto técnico.
 
 ## Positioning
 
-Dev + Cloud bajo un mismo techo, con equipo senior que habla directo con el cliente (sin capas de ventas ni PM de relleno), y con velocidad de entrega real. Una agencia colombiana que no trabaja como agencia tradicional.
+Soluciones de software a medida con todo integrado: Desarrollo, Infraestructura y Arquitectura bajo un mismo equipo senior. Inspirados en los más altos estándares globales (como Globant y Pragma), eliminamos los silos tradicionales entre desarrollo y operaciones para entregar plataformas escalables, código limpio 100% propietario y arquitecturas cloud resilientes sin intermediarios burocráticos.
 
 ## Operating Context
 
-Visitantes llegan vía referidos, LinkedIn o búsqueda orgánica. Evalúan si CReality es un equipo serio antes de agendar una llamada. El CTA principal es "Hablemos" (formulario de contacto). No hay flujo de self-serve ni e-commerce.
+Visitantes llegan vía referidos, LinkedIn o búsqueda orgánica. Evalúan si CReality es el partner tecnológico estratégico para diseñar, construir y operar su software antes de agendar una llamada. El CTA principal es "Hablemos" / "Iniciar Proyecto".
 
 ## Capabilities and Constraints
 
-- Servicios: desarrollo web, apps móviles iOS, backoffice/plataformas, infraestructura cloud (IaC, AWS/GCP/Azure), automatización.
-- Proyectos reales publicados: Dreamsport (plataforma web + backoffice, Colombia → Europa) y Tracktech (app iOS logística/GPS).
-- Blog técnico en Supabase con MDX.
-- Stack: Next.js 16 App Router, Tailwind v4, Framer Motion, Supabase.
-- Dominio: crealitysoft.com (Hostinger DNS, Vercel hosting).
-- Sin dirección física confirmada todavía.
+- Capacidades Core:
+  - **Desarrollo de Software a Medida:** Web apps empresariales, aplicaciones móviles nativas y multiplataforma (iOS/Android), plataformas SaaS, APIs transaccionales de alta velocidad y backoffices a medida.
+  - **Arquitectura de Software y Soluciones:** Microservicios, arquitecturas orientadas a eventos (Event-Driven), resiliencia, alta concurrencia, diseño de datos e integración de sistemas.
+  - **Infraestructura Cloud, DevOps & SRE:** Multi-cloud (AWS, GCP, Azure), Infraestructura como Código (Terraform), pipelines CI/CD automatizados, observabilidad 24/7 y optimización de costos (FinOps).
+  - **Soluciones Integradas & Modernización:** Proyectos llave en mano donde arquitectura, código y nube están perfectamente coordinados, así como migración de sistemas legacy a cloud-native.
+- Proyectos reales publicados: Dreamsport (plataforma web + backoffice, Colombia → Europa) y Tracktech (app iOS logística/GPS con telemetría cloud).
+- Blog técnico con MDX y Supabase.
+- Stack: Next.js 16 App Router, Tailwind v4, Framer Motion, TypeScript.
+- Dominio: crealitysoft.com.
 
 ## Brand Commitments
 

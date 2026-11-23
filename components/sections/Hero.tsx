@@ -1,43 +1,48 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion'
-import { ArrowRight, Play, ChevronDown } from 'lucide-react'
+import { ArrowRight, Play, ChevronDown, Layers, Cpu, Cloud } from 'lucide-react'
 
-const TICKER = ['Dev · Cloud · Colombia', 'Bogotá → Global', 'Expertos. Sin intermediarios.']
+const TICKER = [
+  'Desarrollo a Medida · Infraestructura · Arquitectura',
+  'Soluciones End-to-End con Todo Integrado',
+  'Expertos Senior · Calidad Global · Cero Burocracia',
+]
 
 const cards = [
   {
-    title: 'Infra as Code',
-    top: '2%',
-    rotate: { x: -4, y: 8 },
-    code: `$ terraform apply
-
-  + aws_ecs_service.api
-  + aws_rds_cluster.main
-  + aws_cloudfront_distribution.cdn
-
-Apply complete! 3 added ✓`,
+    icon: Layers,
+    title: 'Arquitectura de Sistemas',
+    tag: 'High-Scale',
+    code: `// Event-Driven & Microservices Core
+API Gateway → Event Bus (Kafka/SQS)
+      ├── OrderService → Distributed Cache
+      ├── BillingEngine (Go / Clean Arch)
+      └── Worker Pods (K8s Auto-Scale)`,
   },
   {
-    title: 'React Component',
-    top: '36%',
-    rotate: { x: 2, y: -5 },
-    code: `export function DataTable({ rows }) {
-  const sorted = useMemo(
-    () => rows.sort(byDate), [rows]
-  )
-  return <Table data={sorted} />
+    icon: Cpu,
+    title: 'Desarrollo de Software a Medida',
+    tag: 'Custom Core',
+    code: `// Domain-Driven Business Logic
+export class EnterpriseEngine<T> {
+  async processTransaction(req: Context): Promise<Result> {
+    await this.security.verifyZeroTrust(req)
+    return this.telemetry.trace(() => this.exec(req))
+  }
 }`,
   },
   {
-    title: 'Cloud Architecture',
-    top: '68%',
-    rotate: { x: 6, y: 4 },
-    code: `Client → CloudFront → ALB
-                    ↓
-           ECS (API) ←→ RDS
-                    ↓
-              S3 + Lambda`,
+    icon: Cloud,
+    title: 'Infraestructura Cloud & DevOps',
+    tag: 'Multi-Cloud IaC',
+    code: `$ terraform apply -auto-approve
+
+  + aws_eks_cluster.production (Multi-AZ)
+  + aws_rds_aurora_cluster.global_db
+  + aws_wafv2_web_acl.protection_shield
+
+Apply complete! 0 downtime deployment ✓`,
   },
 ]
 
@@ -51,7 +56,7 @@ export default function Hero() {
 
   // Ticker rotation
   useEffect(() => {
-    const t = setInterval(() => setTick(n => (n + 1) % TICKER.length), 3000)
+    const t = setInterval(() => setTick(n => (n + 1) % TICKER.length), 3200)
     return () => clearInterval(t)
   }, [])
 
@@ -70,7 +75,7 @@ export default function Hero() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-screen flex items-center"
+      className="relative min-h-screen flex items-center pt-24 pb-16 md:py-32"
       style={{ background: 'var(--grad-hero)' }}
     >
       {/* Noise grain */}
@@ -90,25 +95,25 @@ export default function Hero() {
         backgroundSize: '36px 36px', zIndex: 0,
       }} />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 py-32 grid md:grid-cols-5 gap-12 items-center w-full">
+      <div className="relative z-10 max-w-6xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center w-full">
 
-        {/* LEFT 58% */}
-        <div className="md:col-span-3">
+        {/* LEFT 7 cols */}
+        <div className="lg:col-span-7">
 
           {/* Ticker badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full mb-8 overflow-hidden"
-            style={{ border: '1px solid rgba(69,132,171,0.4)', background: 'rgba(69,132,171,0.08)', height: 34 }}>
-            <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ background: 'var(--cr-cta)' }} />
-            <div className="relative overflow-hidden" style={{ height: 18, minWidth: 220 }}>
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full mb-8 overflow-hidden"
+            style={{ border: '1px solid rgba(69,132,171,0.4)', background: 'rgba(69,132,171,0.12)', height: 36 }}>
+            <span className="w-2 h-2 rounded-full flex-shrink-0 animate-pulse" style={{ background: 'var(--cr-cta)' }} />
+            <div className="relative overflow-hidden" style={{ height: 20, minWidth: 280 }}>
               <AnimatePresence mode="wait">
                 <motion.span
                   key={tick}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
+                  exit={{ opacity: 0, y: -12 }}
                   transition={{ duration: 0.3 }}
-                  className="absolute left-0 top-0 text-sm whitespace-nowrap"
-                  style={{ color: 'rgba(255,255,255,0.75)' }}
+                  className="absolute left-0 top-0 text-xs sm:text-sm font-medium whitespace-nowrap"
+                  style={{ color: 'rgba(255,255,255,0.85)' }}
                 >
                   {TICKER[tick]}
                 </motion.span>
@@ -120,104 +125,122 @@ export default function Hero() {
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="text-white mb-6"
-            style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 'clamp(38px, 5vw, 60px)', lineHeight: 1.25, letterSpacing: '-0.025em', paddingBottom: 12, overflow: 'visible' }}
+            style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 'clamp(36px, 4.8vw, 58px)', lineHeight: 1.15, letterSpacing: '-0.03em' }}
           >
-            Software que resuelve<br />
-            problemas{' '}
+            Soluciones de software a medida con{' '}
             <span className="relative inline-block" style={{ color: 'var(--cr-accent)' }}>
-              reales
+              todo integrado
               <svg className="absolute -bottom-1 left-0 w-full" height="5" viewBox="0 0 120 5" preserveAspectRatio="none">
                 <path d="M0 3 Q30 1 60 3 Q90 5 120 3" stroke="var(--cr-accent)" strokeWidth="2" fill="none"
                   strokeDasharray="130" strokeDashoffset="130"
-                  style={{ animation: 'drawLine 0.8s ease forwards 1.6s' }} />
+                  style={{ animation: 'drawLine 0.8s ease forwards 0.8s' }} />
               </svg>
               <style>{`@keyframes drawLine { to { stroke-dashoffset: 0; } }`}</style>
             </span>
-            <br />de negocio
           </motion.h1>
 
           {/* Sub */}
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 1.25 }}
-            className="mb-10 max-w-lg"
-            style={{ color: 'rgba(255,255,255,0.65)', fontSize: 16, lineHeight: 1.7 }}
+            transition={{ duration: 0.5, delay: 0.35 }}
+            className="mb-10 max-w-xl"
+            style={{ color: 'rgba(255,255,255,0.72)', fontSize: 17, lineHeight: 1.7 }}
           >
-            Construimos aplicaciones y automatizamos infraestructura para empresas que ya no quieren depender de soluciones genéricas que no les quedan.
+            Diseñamos, construimos y escalamos plataformas digitales empresariales. Unificamos{' '}
+            <strong className="text-white font-semibold">desarrollo de software a medida</strong>,{' '}
+            <strong className="text-white font-semibold">infraestructura cloud resiliente</strong> y{' '}
+            <strong className="text-white font-semibold">arquitectura de alta disponibilidad</strong> bajo un solo equipo de expertos senior.
           </motion.p>
 
           {/* CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 1.4 }}
+            transition={{ duration: 0.5, delay: 0.5 }}
             className="flex flex-wrap gap-4 mb-14"
           >
-            <a href="#servicios" className="btn-shimmer inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold group"
+            <a href="#contacto" className="btn-shimmer inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold group shadow-lg"
               style={{ background: 'var(--grad-cta)', color: '#001d4a' }}>
-              Ver cómo trabajamos
+              Iniciar proyecto
               <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
             </a>
-            <a href="#proyectos" className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-sm font-semibold text-white"
-              style={{ border: '1px solid rgba(255,255,255,0.2)', background: 'rgba(255,255,255,0.04)' }}>
-              <Play size={14} fill="white" /> Ver proyectos
+            <a href="#servicios" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              style={{ border: '1px solid rgba(255,255,255,0.25)', background: 'rgba(255,255,255,0.06)' }}>
+              <Play size={14} fill="white" /> Conocer capacidades
             </a>
           </motion.div>
 
-          {/* Stats */}
+          {/* Stats / Credentials */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 1.6 }}
-            className="flex flex-wrap gap-8"
+            transition={{ duration: 0.5, delay: 0.65 }}
+            className="grid grid-cols-2 sm:grid-cols-4 gap-6 pt-6 border-t border-white/10"
           >
             {[
-              { top: 'Dev + Cloud', bottom: 'Las dos líneas bajo un mismo techo' },
-              { top: '3 clouds', bottom: 'AWS · GCP · Azure' },
-              { top: 'Tu código', bottom: 'Sin vendor lock-in' },
+              { top: 'Todo Integrado', bottom: 'Dev + Cloud + Arquitectura' },
+              { top: 'Multi-Cloud', bottom: 'AWS · GCP · Azure' },
+              { top: '99.99%', bottom: 'Diseño de alta resiliencia' },
+              { top: '100% Tuyo', bottom: 'Cero vendor lock-in' },
             ].map((s, i) => (
               <div key={i}>
-                <p style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 18, color: 'var(--cr-white)' }}>{s.top}</p>
-                <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.45)' }}>{s.bottom}</p>
+                <p style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 17, color: 'var(--cr-white)' }}>{s.top}</p>
+                <p style={{ fontSize: 12, color: 'rgba(255,255,255,0.5)', marginTop: 2 }}>{s.bottom}</p>
               </div>
             ))}
           </motion.div>
         </div>
 
-        {/* RIGHT 42% — stacked cards */}
-        <div className="hidden md:flex md:col-span-2 flex-col gap-4">
-          {cards.map((card, i) => (
-            <motion.div
-              key={i}
-              className="rounded-xl p-4"
-              style={{
-                marginLeft: i === 1 ? 24 : i === 2 ? 8 : 0,
-                background: 'linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02))',
-                border: '1px solid rgba(255,255,255,0.1)',
-                backdropFilter: 'blur(8px)',
-                boxShadow: '0 8px 32px rgba(0,0,0,0.3)',
-              }}
-              initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, delay: 1.3 + i * 0.15, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] }}
-            >
-              <p className="text-xs font-semibold mb-2" style={{ color: 'var(--cr-accent)', fontFamily: 'Syne, sans-serif' }}>{card.title}</p>
-              <pre className="text-xs leading-relaxed whitespace-pre-wrap" style={{ color: 'rgba(255,255,255,0.6)', fontFamily: 'monospace' }}>{card.code}</pre>
-            </motion.div>
-          ))}
-        </div>
+        {/* RIGHT 5 cols — High-tech architecture cards */}
+        <motion.div className="hidden lg:flex lg:col-span-5 flex-col gap-4" style={{ x: springX, y: springY }}>
+          {cards.map((card, i) => {
+            const Icon = card.icon
+            return (
+              <motion.div
+                key={i}
+                className="rounded-xl p-5"
+                style={{
+                  marginLeft: i === 1 ? 20 : i === 2 ? 8 : 0,
+                  background: 'linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02))',
+                  border: '1px solid rgba(255,255,255,0.12)',
+                  backdropFilter: 'blur(12px)',
+                  boxShadow: '0 12px 36px rgba(0,0,0,0.35)',
+                }}
+                initial={{ opacity: 0, x: 40 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.4 + i * 0.15, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="flex items-center justify-between mb-2.5">
+                  <div className="flex items-center gap-2">
+                    <Icon size={16} style={{ color: 'var(--cr-accent)' }} />
+                    <p className="text-xs font-bold text-white tracking-wide" style={{ fontFamily: 'Syne, sans-serif' }}>
+                      {card.title}
+                    </p>
+                  </div>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full font-semibold"
+                    style={{ background: 'rgba(69,132,171,0.2)', color: 'var(--cr-accent)', border: '1px solid rgba(69,132,171,0.3)' }}>
+                    {card.tag}
+                  </span>
+                </div>
+                <pre className="text-xs leading-relaxed whitespace-pre-wrap font-mono" style={{ color: 'rgba(255,255,255,0.65)' }}>
+                  {card.code}
+                </pre>
+              </motion.div>
+            )
+          })}
+        </motion.div>
       </div>
 
       {/* Scroll indicator */}
       <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2"
+        className="absolute bottom-6 left-1/2 -translate-x-1/2"
         animate={{ y: [0, 8, 0] }}
-        transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
+        transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
       >
-        <ChevronDown size={20} style={{ color: 'rgba(255,255,255,0.3)' }} />
+        <ChevronDown size={22} style={{ color: 'rgba(255,255,255,0.35)' }} />
       </motion.div>
     </section>
   )

@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 const InstagramIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round">
     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
@@ -13,20 +15,24 @@ const LinkedInIcon = () => (
 export default function Footer() {
   return (
     <footer style={{ background: 'var(--cr-deepnavy)' }} className="text-white">
-      <div className="max-w-6xl mx-auto px-6 py-14">
-        <div className="flex flex-col md:flex-row justify-between gap-10">
-          <div className="max-w-xs">
+      <div className="max-w-6xl mx-auto px-6 py-16">
+        <div className="grid md:grid-cols-12 gap-12">
+          
+          {/* Brand info */}
+          <div className="md:col-span-5">
             <div className="mb-4">
               <img src="/logos/Logo blanco.svg" alt="CReality Software" height={32} style={{ height: 32, width: 'auto' }} />
             </div>
-            <p style={{ color: '#64748b', fontSize: 13 }}>Software hecho para resolver, no para impresionar.</p>
-            <div className="flex gap-3 mt-5">
+            <p style={{ color: '#94a3b8', fontSize: 13.5, lineHeight: 1.7 }} className="max-w-sm">
+              Soluciones de software a medida con todo integrado: Desarrollo, Infraestructura y Arquitectura. Ingeniería digital de alto desempeño para empresas que escalan.
+            </p>
+            <div className="flex gap-3 mt-6">
               <a
                 href="https://www.instagram.com/creality.sof/"
                 target="_blank" rel="noopener noreferrer"
                 aria-label="Instagram de CReality"
-                className="p-3 rounded-lg transition-colors hover:text-white"
-                style={{ color: 'rgba(255,255,255,0.4)', border: '1px solid rgba(255,255,255,0.08)' }}
+                className="p-2.5 rounded-lg transition-colors hover:text-white"
+                style={{ color: 'rgba(255,255,255,0.5)', border: '1px solid rgba(255,255,255,0.1)' }}
               >
                 <InstagramIcon />
               </a>
@@ -34,33 +40,71 @@ export default function Footer() {
                 href="https://www.linkedin.com/company/creality-software/"
                 target="_blank" rel="noopener noreferrer"
                 aria-label="LinkedIn de CReality"
-                className="p-3 rounded-lg transition-colors hover:text-white"
-                style={{ color: 'rgba(255,255,255,0.4)', border: '1px solid rgba(255,255,255,0.08)' }}
+                className="p-2.5 rounded-lg transition-colors hover:text-white"
+                style={{ color: 'rgba(255,255,255,0.5)', border: '1px solid rgba(255,255,255,0.1)' }}
               >
                 <LinkedInIcon />
               </a>
             </div>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-10">
+          {/* Navigation Links */}
+          <div className="md:col-span-4 grid grid-cols-2 gap-6">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: 'rgba(255,255,255,0.35)' }}>Navegación</p>
-              <div className="flex flex-col gap-2">
-                {['Servicios', 'Proyectos', 'Contacto'].map(l => (
-                  <a key={l} href={`#${l.toLowerCase()}`} className="text-sm hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none' }}>{l}</a>
-                ))}
+              <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: 'var(--cr-accent)' }}>
+                Soluciones
+              </p>
+              <div className="flex flex-col gap-2.5">
+                <a href="#servicios" className="text-xs sm:text-sm hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.65)', textDecoration: 'none' }}>Software a Medida</a>
+                <a href="#servicios" className="text-xs sm:text-sm hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.65)', textDecoration: 'none' }}>Arquitectura de Sistemas</a>
+                <a href="#servicios" className="text-xs sm:text-sm hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.65)', textDecoration: 'none' }}>Cloud & DevOps</a>
+                <a href="#servicios" className="text-xs sm:text-sm hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.65)', textDecoration: 'none' }}>Modernización Legacy</a>
               </div>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: 'rgba(255,255,255,0.35)' }}>Contacto</p>
-              <a href="mailto:contacto@creality.co" className="text-sm hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none' }}>contacto@creality.co</a>
-              <p className="text-sm mt-2" style={{ color: 'rgba(255,255,255,0.4)' }}>Bogotá, Colombia · 2026</p>
+              <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: 'var(--cr-accent)' }}>
+                Compañía
+              </p>
+              <div className="flex flex-col gap-2.5">
+                <a href="#desafios" className="text-xs sm:text-sm hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.65)', textDecoration: 'none' }}>Por Qué Integrado</a>
+                <a href="#proceso" className="text-xs sm:text-sm hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.65)', textDecoration: 'none' }}>Metodología</a>
+                <a href="#proyectos" className="text-xs sm:text-sm hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.65)', textDecoration: 'none' }}>Casos de Éxito</a>
+                <Link href="/blog" className="text-xs sm:text-sm hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.65)', textDecoration: 'none' }}>Blog & Insights</Link>
+              </div>
             </div>
           </div>
+
+          {/* Contact info */}
+          <div className="md:col-span-3">
+            <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: 'var(--cr-accent)' }}>
+              Contacto Directo
+            </p>
+            <a href="mailto:contacto@creality.co" className="text-sm font-semibold hover:text-white transition-colors block" style={{ color: 'rgba(255,255,255,0.85)', textDecoration: 'none' }}>
+              contacto@creality.co
+            </a>
+            <p className="text-xs mt-3" style={{ color: 'rgba(255,255,255,0.5)' }}>
+              Bogotá, Colombia · Cobertura Internacional
+            </p>
+            <div className="mt-5">
+              <a
+                href="#contacto"
+                className="btn-shimmer inline-flex items-center px-4 py-2 rounded-lg text-xs font-bold"
+                style={{ background: 'var(--grad-cta)', color: '#001d4a', textDecoration: 'none' }}
+              >
+                Iniciar conversación →
+              </a>
+            </div>
+          </div>
+
         </div>
 
-        <div className="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-2">
-          <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: 12 }}>© 2026 CReality Software. Todos los derechos reservados.</p>
+        <div className="mt-12 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-3">
+          <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: 12 }}>
+            © {new Date().getFullYear()} CReality Software. Todos los derechos reservados.
+          </p>
+          <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: 12 }}>
+            Dev · Cloud · Architecture
+          </p>
         </div>
       </div>
     </footer>
