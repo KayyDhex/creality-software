@@ -10,7 +10,7 @@ const WhatsAppIcon = () => (
 
 export default function CtaFinal() {
   return (
-    <section id="contacto" className="py-28 relative overflow-hidden" style={{ background: 'var(--cr-dark)' }}>
+    <section id="cta" className="py-28 relative overflow-hidden" style={{ background: 'var(--cr-dark)' }}>
       {/* Radial glow */}
       <div className="absolute inset-0 pointer-events-none" style={{
         background: 'radial-gradient(ellipse 60% 50% at 50% 50%, rgba(69,132,171,0.12) 0%, transparent 70%)',
@@ -23,9 +23,8 @@ export default function CtaFinal() {
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: 'var(--cr-accent)' }}>Empecemos</p>
           <h2 className="mb-5" style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 'clamp(32px, 4vw, 52px)', color: 'var(--cr-white)', lineHeight: 1.1, letterSpacing: '-0.02em' }}>
-            ¿Tienes un proyecto en mente?
+            Construyamos algo juntos.
           </h2>
           <p className="mb-10" style={{ color: 'rgba(255,255,255,0.55)', fontSize: 16 }}>
             Cuéntanos qué estás tratando de resolver. La llamada es gratis y sin compromiso.

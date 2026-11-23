@@ -1,4 +1,5 @@
 {
+  "relay": { "board": "4e335e825aae4edc65415e147cfd0dfe" },
   "gate": "npm test",
   "spec": "SPEC.md",
   "practice": "DOCTRINE.md",

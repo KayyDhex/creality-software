@@ -12,7 +12,7 @@ const LinkedInIcon = () => (
 
 export default function Footer() {
   return (
-    <footer style={{ background: '#00122e' }} className="text-white">
+    <footer style={{ background: 'var(--cr-deepnavy)' }} className="text-white">
       <div className="max-w-6xl mx-auto px-6 py-14">
         <div className="flex flex-col md:flex-row justify-between gap-10">
           <div className="max-w-xs">
@@ -25,7 +25,7 @@ export default function Footer() {
                 href="https://www.instagram.com/creality.sof/"
                 target="_blank" rel="noopener noreferrer"
                 aria-label="Instagram de CReality"
-                className="p-2 rounded-lg transition-colors hover:text-white"
+                className="p-3 rounded-lg transition-colors hover:text-white"
                 style={{ color: 'rgba(255,255,255,0.4)', border: '1px solid rgba(255,255,255,0.08)' }}
               >
                 <InstagramIcon />
@@ -34,7 +34,7 @@ export default function Footer() {
                 href="https://www.linkedin.com/company/creality-software/"
                 target="_blank" rel="noopener noreferrer"
                 aria-label="LinkedIn de CReality"
-                className="p-2 rounded-lg transition-colors hover:text-white"
+                className="p-3 rounded-lg transition-colors hover:text-white"
                 style={{ color: 'rgba(255,255,255,0.4)', border: '1px solid rgba(255,255,255,0.08)' }}
               >
                 <LinkedInIcon />
@@ -44,7 +44,7 @@ export default function Footer() {
 
           <div className="flex flex-col sm:flex-row gap-10">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: '#64748b' }}>Navegación</p>
+              <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: 'rgba(255,255,255,0.35)' }}>Navegación</p>
               <div className="flex flex-col gap-2">
                 {['Servicios', 'Proyectos', 'Contacto'].map(l => (
                   <a key={l} href={`#${l.toLowerCase()}`} className="text-sm hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none' }}>{l}</a>
@@ -52,15 +52,15 @@ export default function Footer() {
               </div>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: '#64748b' }}>Contacto</p>
+              <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: 'rgba(255,255,255,0.35)' }}>Contacto</p>
               <a href="mailto:contacto@creality.co" className="text-sm hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.6)', textDecoration: 'none' }}>contacto@creality.co</a>
-              <p className="text-sm mt-2" style={{ color: 'rgba(255,255,255,0.4)' }}>Bogotá, Colombia · 2025</p>
+              <p className="text-sm mt-2" style={{ color: 'rgba(255,255,255,0.4)' }}>Bogotá, Colombia · 2026</p>
             </div>
           </div>
         </div>
 
         <div className="mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-2">
-          <p style={{ color: '#334155', fontSize: 12 }}>© 2025 CReality Software. Todos los derechos reservados.</p>
+          <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: 12 }}>© 2026 CReality Software. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>

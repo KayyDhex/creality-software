@@ -9,6 +9,7 @@ import Process from '@/components/sections/Process'
 import Projects from '@/components/sections/Projects'
 import BlogPreview from '@/components/blog/BlogPreview'
 import Contact from '@/components/sections/Contact'
+// Team section removed until real founder profiles and social links are ready
 
 export default function Home() {
   return (

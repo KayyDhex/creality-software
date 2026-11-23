@@ -13,11 +13,10 @@ export default async function BlogPreview() {
   const latest = posts.slice(0, 3)
 
   return (
-    <section className="py-24" style={{ background: '#00122e' }}>
+    <section className="py-24" style={{ background: 'var(--cr-deepnavy)' }}>
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex items-end justify-between mb-12">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-widest mb-2" style={{ color: 'var(--cr-accent)' }}>Blog técnico</p>
             <h2 style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 'clamp(24px, 3vw, 36px)', color: '#fff', letterSpacing: '-0.02em' }}>
               Del taller
             </h2>

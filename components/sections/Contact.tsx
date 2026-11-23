@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import React, { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, CheckCircle, AlertCircle } from 'lucide-react'
 
@@ -104,7 +104,7 @@ export default function Contact() {
   }
 
   return (
-    <section id="contacto" className="py-24" style={{ background: 'var(--cr-gray)' }}>
+    <section id="contacto" aria-label="Contacto" className="py-24" style={{ background: 'var(--cr-gray)' }}>
       <div className="max-w-6xl mx-auto px-6">
         <div className="grid md:grid-cols-5 gap-16 items-start">
 
@@ -116,7 +116,6 @@ export default function Contact() {
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.5 }}
           >
-            <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'var(--cr-cta)' }}>Hablemos</p>
             <h2 className="mb-5" style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 'clamp(28px, 3vw, 40px)', color: 'var(--cr-dark)', lineHeight: 1.1, letterSpacing: '-0.02em' }}>
               ¿Tienes un proyecto en mente?
             </h2>
@@ -197,7 +196,7 @@ export default function Contact() {
             </Field>
 
             {/* Services */}
-            <Field label="¿En qué podemos ayudarte? *" error={errors.services}>
+            <Field label="¿En qué podemos ayudarte? *" error={errors.services} grouped>
               <div className="flex flex-wrap gap-2 pt-1">
                 {SERVICES.map(s => (
                   <button
@@ -246,23 +245,43 @@ export default function Contact() {
 }
 
 const inputCls = (hasError: boolean) =>
-  `w-full px-4 py-2.5 rounded-lg text-sm outline-none transition-all duration-200 ${hasError ? 'border-red-400' : 'border-white/10 focus:border-[#ECA400]/60'}`
+  `w-full px-4 py-2.5 rounded-lg text-sm transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ECA400]/80 ${hasError ? 'border-red-400' : 'border-slate-200 focus-visible:border-[#ECA400]'}`
 
-const inputStyle = {
-  background: 'rgba(255,255,255,0.06)',
-  color: 'rgba(255,255,255,0.85)',
-  border: '1px solid rgba(255,255,255,0.1)',
+function fieldId(label: string) {
+  return `field-${label.toLowerCase().replace(/[^a-z0-9]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '')}`
 }
 
-function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
+function Field({ label, error, children, grouped }: { label: string; error?: string; children: React.ReactNode; grouped?: boolean }) {
+  const id = fieldId(label)
+  const errorId = error ? `${id}-error` : undefined
+
+  // For grouped controls (buttons), use a labelled group instead of htmlFor
+  if (grouped) {
+    return (
+      <div className="flex flex-col gap-1.5">
+        <span id={id} className="text-xs font-semibold" style={{ color: 'var(--cr-muted)' }}>{label}</span>
+        <div role="group" aria-labelledby={id} {...(errorId ? { 'aria-describedby': errorId } : {})}>
+          {children}
+        </div>
+        {error && <p id={errorId} role="alert" className="text-xs" style={{ color: '#f87171' }}>{error}</p>}
+      </div>
+    )
+  }
+
+  const child = React.isValidElement(children)
+    ? React.cloneElement(children as React.ReactElement<React.HTMLAttributes<HTMLElement>>, {
+        id,
+        ...(errorId ? { 'aria-describedby': errorId, 'aria-invalid': true as unknown as boolean } : {}),
+      })
+    : children
+
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-xs font-semibold" style={{ color: '#475569' }}>{label}</label>
-      {/* inject inline style into input/select/textarea via wrapper */}
-      <div className="[&_input]:bg-slate-50 [&_input]:text-slate-800 [&_input]:border [&_input]:border-slate-200 [&_input:focus]:border-[#ECA400] [&_select]:bg-slate-50 [&_select]:text-slate-800 [&_select]:border [&_select]:border-slate-200 [&_select]:appearance-none [&_select:focus]:border-[#ECA400] [&_textarea]:bg-slate-50 [&_textarea]:text-slate-800 [&_textarea]:border [&_textarea]:border-slate-200 [&_textarea:focus]:border-[#ECA400]">
-        {children}
+      <label htmlFor={id} className="text-xs font-semibold" style={{ color: 'var(--cr-muted)' }}>{label}</label>
+      <div className="[&_input]:bg-slate-50 [&_input]:text-slate-800 [&_input]:border [&_input]:border-slate-200 [&_select]:bg-slate-50 [&_select]:text-slate-800 [&_select]:border [&_select]:border-slate-200 [&_select]:appearance-none [&_textarea]:bg-slate-50 [&_textarea]:text-slate-800 [&_textarea]:border [&_textarea]:border-slate-200">
+        {child}
       </div>
-      {error && <p className="text-xs" style={{ color: '#f87171' }}>{error}</p>}
+      {error && <p id={errorId} role="alert" className="text-xs" style={{ color: '#f87171' }}>{error}</p>}
     </div>
   )
 }

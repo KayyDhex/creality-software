@@ -128,7 +128,7 @@ export default function Projects() {
   const [featured, ...rest] = projects
 
   return (
-    <section id="proyectos" className="py-24" style={{ background: 'var(--cr-gray)' }}>
+    <section id="proyectos" aria-label="Proyectos" className="py-24" style={{ background: 'var(--cr-gray)' }}>
       <div className="max-w-6xl mx-auto px-6">
 
         <motion.div
@@ -138,9 +138,6 @@ export default function Projects() {
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.5 }}
         >
-          <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'var(--cr-accent)' }}>
-            Proyectos
-          </p>
           <h2 style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 'clamp(28px, 3vw, 40px)', color: 'var(--cr-dark)', letterSpacing: '-0.02em' }}>
             Lo que hemos construido
           </h2>

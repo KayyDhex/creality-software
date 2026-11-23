@@ -53,12 +53,11 @@ const fadeUp = {
 
 export default function Services() {
   return (
-    <section id="servicios" className="py-24" style={{ background: 'var(--cr-gray)' }}>
+    <section id="servicios" aria-label="Servicios" className="py-24" style={{ background: 'var(--cr-gray)' }}>
       <div className="max-w-6xl mx-auto px-6">
         <motion.div className="text-center mb-14"
           initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.5 }}>
-          <p className="text-xs font-semibold uppercase tracking-widest mb-3" style={{ color: 'var(--cr-accent)' }}>Servicios</p>
           <h2 style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 'clamp(28px, 3vw, 40px)', color: 'var(--cr-dark)', letterSpacing: '-0.02em' }}>
             Lo que construimos contigo
           </h2>
