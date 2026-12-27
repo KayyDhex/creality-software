@@ -28,7 +28,7 @@ export default function Inicio() {
             </div>
           </section>
           <Enlaces titulo="Desarrollo de software a la medida, desde Facatativá">
-            <p>Hacemos la app que tu negocio necesita, en vez de acomodar tu negocio a un programa ya hecho. Trabajamos con Facatativá, la Sabana de Occidente y el resto de Colombia.</p>
+            <p>Hacemos la app que tu negocio necesita, en vez de acomodar tu negocio a un programa ya hecho. Trabajamos con pequeñas y medianas empresas de Facatativá, la Sabana de Occidente y el resto de Colombia.</p>
           </Enlaces>
         </Armador>
         <section className={s.grande} data-fondo="oscuro" data-sin-boton="">

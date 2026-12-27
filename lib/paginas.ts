@@ -140,7 +140,6 @@ export const PAGINAS: Pagina[] = [
       },
     ],
     preguntas: [
-      ['¿Guarda la historia clínica?', 'No. Esta app maneja las citas y los avisos. Para la historia clínica usa un programa hecho para eso.'],
       ['¿Sirve para un salón de belleza o una veterinaria?', 'Sí. El problema es el mismo: varios servicios, varias personas y horas que no se pueden cruzar.'],
       ['¿Puedo cobrar la cita por adelantado?', 'Sí, agregando la pieza de pagos. Puedes sumarla en la página de inicio y ver cómo cambia el precio.'],
     ],
@@ -216,10 +215,11 @@ export const PAGINAS: Pagina[] = [
       {
         titulo: 'Para quién es',
         texto:
-          'Restaurantes, academias, tiendas, consultorios y salones de Facatativá, Madrid, Mosquera, Funza y el resto de la Sabana de Occidente. Como todo se hace por WhatsApp y videollamada, también trabajamos con negocios de cualquier parte de Colombia.',
+          'Restaurantes, academias, tiendas, consultorios y salones de Facatativá, Madrid, Mosquera, Funza y el resto de la Sabana de Occidente. Si estás cerca, podemos ir a tu negocio y ver cómo trabajas. Con pequeñas y medianas empresas de otras partes de Colombia trabajamos por WhatsApp y videollamada.',
       },
     ],
     preguntas: [
+      ['¿Nos podemos ver en persona?', 'Sí. Si tu negocio está en Facatativá o cerca, escríbenos por WhatsApp y cuadramos una visita.'],
       ['¿Cuánto cuesta un software a la medida?', 'Depende de las piezas que necesites. En la página de precios hay ejemplos en pesos, con el pago único y la mensualidad por separado.'],
       ['¿Hacen páginas web?', 'Sí. Hacemos desarrollo web y también apps móviles, además de las apps que ordenan un negocio por dentro: pedidos, pagos, citas, inventario e inscripciones.'],
       ['¿Tengo que saber de tecnología?', 'No. Tú nos explicas cómo trabajas hoy y nosotros lo convertimos en algo fácil de usar desde el celular.'],
