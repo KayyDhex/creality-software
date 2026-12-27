@@ -48,7 +48,7 @@ const CAPITULOS = [
   },
   {
     titulo: 'Cierras y le preguntas a tu negocio cómo le fue',
-    texto: 'Si quieres, a tu app le sumamos un agente: le escribes por WhatsApp o Telegram y te responde con cuentas, reportes o un Excel.',
+    texto: 'Si quieres, a tu app le sumamos un agente: le escribes por chat y te responde con cuentas, reportes o un Excel.',
   },
 ]
 const ULTIMO = CAPITULOS.length - 1
