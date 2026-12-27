@@ -13,6 +13,7 @@ Write each requirement as one row under its section, in this format. The fence k
 
 ## G · Goals: what the client asked for
 - G1 [draft, must] La página de inicio cuenta cómo un Excel se vuelve app en una tarde, deja armar una app por piezas con su precio, y lleva a WhatsApp. | gate: npm test
+- G2 [draft, must] Google encuentra el sitio por lo que la gente busca, no solo por el nombre: una página propia por tipo de negocio, por precio y por Facatativá, enlazadas desde el inicio y en el mapa del sitio. | gate: npm test
 
 ## K · Constraints
 

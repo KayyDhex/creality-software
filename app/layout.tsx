@@ -56,6 +56,7 @@ const jsonLd = {
       '@type': 'WebSite',
       '@id': `${BASE_URL}/#sitio`,
       name: 'CReality Software',
+      alternateName: ['CRealitySoft', 'crealitysoft.com'],
       url: BASE_URL,
       inLanguage: 'es-CO',
       publisher: { '@id': `${BASE_URL}/#negocio` },

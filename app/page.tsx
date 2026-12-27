@@ -5,6 +5,7 @@ import Historia from '@/components/inicio/Historia'
 import s from '@/components/inicio/inicio.module.css'
 import Cabecera from '@/components/layout/Cabecera'
 import Pie from '@/components/layout/Pie'
+import Enlaces from '@/components/paginas/Enlaces'
 import dreamSports from '@/public/projects/dreamsports/Mockup_03.png'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
@@ -25,6 +26,7 @@ export default function Inicio() {
               <Image src={dreamSports} alt="Plataforma de Dream Sports en un portátil" sizes="(max-width: 820px) 92vw, 560px" />
             </div>
           </section>
+          <Enlaces titulo="Apps a la medida para cada tipo de negocio" />
         </Armador>
       </main>
       <Pie />

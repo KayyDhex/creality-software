@@ -1,0 +1,19 @@
+import Link from 'next/link'
+import { PAGINAS } from '@/lib/paginas'
+import s from './paginas.module.css'
+
+/** Sin estos enlaces, Google solo encontraría las páginas por el mapa del sitio. */
+export default function Enlaces({ titulo, actual }: { titulo: string; actual?: string }) {
+  return (
+    <section className={s.enlaces} data-fondo="claro">
+      <div className={s.ancho}>
+        <h2>{titulo}</h2>
+        <ul>
+          {PAGINAS.filter(p => p.slug !== actual).map(p => (
+            <li key={p.slug}><Link href={`/${p.slug}`}>{p.enlace}</Link></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
