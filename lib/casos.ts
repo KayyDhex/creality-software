@@ -1,5 +1,5 @@
-/** Un caso solo dice lo que ya pasó. Lo que está en camino se anuncia como tal, sin resultados. */
-export type Estado = 'Cliente' | 'Proyecto propio' | 'En camino'
+/** Un caso solo dice lo que ya pasó. Lo que aún no está hecho no se publica. */
+export type Estado = 'Cliente' | 'Proyecto propio'
 
 export type Caso = {
   slug: string
@@ -47,15 +47,5 @@ export const CASOS: Caso[] = [
     antes: 'Nadie nos la encargó. La hicimos para nuestras propias clases en la universidad.',
     hicimos: 'Una plataforma donde el profesor y los estudiantes ven lo mismo, sin perseguir archivos ni correos.',
     puntos: ['Actividades y entregas', 'Notas y promedios', 'Material de cada clase', 'Asistencia'],
-  },
-  {
-    slug: 'tienda-de-barrio',
-    nombre: 'Una tienda de barrio',
-    estado: 'En camino',
-    tipo: 'Plataforma a la medida con agente',
-    titulo: 'Lo próximo: una tienda de barrio con su propio agente',
-    antes: 'Estamos preparando una prueba para llevar las cuentas del día sin cuaderno.',
-    hicimos: 'Cuando termine, contaremos aquí qué funcionó y qué no.',
-    puntos: ['Cierre de caja', 'Reportes en Excel', 'Preguntas por chat'],
   },
 ]

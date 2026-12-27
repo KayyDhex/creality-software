@@ -14,7 +14,7 @@ import tracktech from '@/public/projects/tracktech/Mockup.png'
 
 const TITULO = 'Casos: Dream Sports, Tracktech y más'
 const DESCRIPCION =
-  'Trabajos de CReality Software: la plataforma web de Dream Sports, la app para iPhone de Tracktech, nuestra plataforma de clases y lo que viene en camino.'
+  'Trabajos de CReality Software: la plataforma web de Dream Sports, la app para iPhone de Tracktech y Aula, nuestra propia plataforma para clases.'
 
 export const metadata: Metadata = {
   title: TITULO,
@@ -43,15 +43,14 @@ export default function PaginaCasos() {
       <main>
         <section className={p.portada} data-fondo="claro">
           <div className={p.ancho}>
-            <h1>Lo que ya hicimos y lo que viene</h1>
-            <p className={p.intro}>Clientes, proyectos propios y lo que estamos preparando. Cada uno dice qué es.</p>
+            <h1>Lo que ya hicimos</h1>
+            <p className={p.intro}>Trabajos para clientes y proyectos propios. Cada uno dice cuál es.</p>
           </div>
         </section>
         {CASOS.map(c => {
           const imagen = IMAGENES[c.slug]
-          const camino = c.estado === 'En camino'
           return (
-            <article key={c.slug} id={c.slug} className={`${s.caso} ${camino ? s.camino : ''}`} data-fondo={camino ? 'oscuro' : 'claro'}>
+            <article key={c.slug} id={c.slug} className={s.caso} data-fondo="claro">
               <div className={`${s.par} ${imagen ? '' : s.solo}`}>
                 <div>
                   <p className={s.estado}><b>{c.estado}</b>{c.tipo}</p>

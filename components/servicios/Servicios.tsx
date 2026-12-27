@@ -25,7 +25,7 @@ export default function Servicios() {
             <p className={s.ia}>{!esAgente && <b>Con IA: </b>}{x.ia}</p>
             <div className={s.botones}>
               <a className={inicio.cta} href={enlaceWhatsApp(x.mensaje)} target="_blank" rel="noopener noreferrer">Preguntar por WhatsApp</a>
-              {caso && <Link href={`/casos#${caso.slug}`}>{caso.estado === 'En camino' ? 'Mira el que estamos preparando' : `Mira el caso de ${caso.nombre}`}</Link>}
+              {caso && <Link href={`/casos#${caso.slug}`}>Mira el caso de {caso.nombre}</Link>}
             </div>
           </div>
           <div className={s.escena}>

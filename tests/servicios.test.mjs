@@ -14,10 +14,10 @@ test('los servicios están completos y no repiten mensaje de WhatsApp', () => {
   assert.equal(new Set(SERVICIOS.map(x => x.mensaje)).size, SERVICIOS.length)
 })
 
-test('lo propio y lo que está en camino no se muestra como cliente', () => {
+test('lo propio no se muestra como cliente y la tienda no aparece hasta que exista', () => {
   const estado = slug => CASOS.find(c => c.slug === slug).estado
   assert.equal(estado('aula'), 'Proyecto propio')
-  assert.equal(estado('tienda-de-barrio'), 'En camino')
+  assert.ok(!CASOS.some(c => /tienda/i.test(c.nombre)))
 })
 
 test('los enlaces de los casos llevan a páginas que existen', () => {

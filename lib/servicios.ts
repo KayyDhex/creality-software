@@ -58,7 +58,6 @@ export const SERVICIOS: Servicio[] = [
     titulo: 'Un agente con IA que adelanta trabajo y te pide permiso',
     texto: 'Un chatbot contesta. Un agente, además, hace: revisa tus datos, arma el pedido o el reporte y espera tu visto bueno antes de enviarlo.',
     ia: 'Tú decides qué puede ver y qué puede hacer.',
-    caso: 'tienda-de-barrio',
     mensaje: 'Hola, vi su página y me interesa un agente con IA para mi negocio. ¿Me ayudan?',
   },
 ]

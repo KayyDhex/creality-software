@@ -43,8 +43,8 @@ Lo que ya no cabe en un Excel y no encaja en una app hecha. Si una app ya hecha 
 - Dream Sports: plataforma de inscripciones y deportistas que reemplazó hojas de cálculo. Imágenes en `/public/projects/`.
 - Tracktech: app iOS de rastreo de vehículos. Está en la página de casos.
 - Aula: plataforma propia para clases universitarias. No es un cliente.
-- Tienda de barrio: piloto en preparación. No se muestran resultados hasta tenerlos.
-- Los casos viven en `lib/casos.ts`; cada uno dice si es cliente, proyecto propio o está en camino.
+- Tienda de barrio: piloto en preparación. No aparece en la página de casos hasta que esté hecho.
+- Los casos viven en `lib/casos.ts`; cada uno dice si es cliente, proyecto propio.
 
 ## Product Principles
 
