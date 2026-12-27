@@ -46,6 +46,9 @@ const PRECIO: Record<Pieza, number> = {
 }
 export const MENSUALIDAD = 79_900
 
+/** Lo que suma el agente a la app. El mes cubre su servidor, la IA, nuestra gestión y un uso de unas `preguntas` al día. */
+export const AGENTE = { instalacion: 1_200_000, mensual: 349_900, semanas: 1, preguntas: 30 }
+
 const WHATSAPP = '573138014146'
 export const WHATSAPP_VISIBLE = '+57 313 801 4146'
 
@@ -55,13 +58,13 @@ export type Cotizacion = { desde: number; mensual: number; semanas: number }
  * Devuelve null cuando no hay nada que valga la pena construir: sin piezas, o solo
  * recordatorios, que una app de agenda ya hecha resuelve por mucho menos.
  */
-export function cotizar(piezas: Pieza[]): Cotizacion | null {
+export function cotizar(piezas: Pieza[], conAgente = false): Cotizacion | null {
   const semanas = piezas.filter(p => p !== 'rec').length
   if (!semanas) return null
   return {
-    desde: piezas.reduce((total, p) => total + PRECIO[p], BASE),
-    mensual: MENSUALIDAD,
-    semanas,
+    desde: piezas.reduce((total, p) => total + PRECIO[p], BASE) + (conAgente ? AGENTE.instalacion : 0),
+    mensual: MENSUALIDAD + (conAgente ? AGENTE.mensual : 0),
+    semanas: semanas + (conAgente ? AGENTE.semanas : 0),
   }
 }
 
@@ -82,7 +85,7 @@ export const MENSAJE_GENERAL = 'Hola, vi su página y quiero una app para mi neg
 /** Para proyectos que no caben en el armador; distinto del general para reconocerlos al recibirlos. */
 export const MENSAJE_GRANDE = 'Hola, vi su página y tengo algo más grande en mente. ¿Revisamos mi caso?'
 
-/** El agente es opcional y no tiene precio publicado: el mensaje solo avisa que le interesa. */
+/** El agente es opcional: el mensaje solo lo menciona si lo eligieron. */
 export function mensaje(negocio: string, dolor: string, piezas: Pieza[], conAgente = false): string {
   const saludo = `Hola, tengo ${negocio} y quiero dejar de ${dolor}.`
   const agente = conAgente ? ' También me interesa el agente.' : ''

@@ -1,7 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import {
-  DOLORES, MENSAJE_GENERAL, NEGOCIOS, OTRO_NEGOCIO, PIEZAS, TODO_A_MANO, WHATSAPP_VISIBLE, cotizar, enlaceWhatsApp, mensaje, pesos, type Pieza,
+  AGENTE, DOLORES, MENSAJE_GENERAL, NEGOCIOS, OTRO_NEGOCIO, PIEZAS, TODO_A_MANO, WHATSAPP_VISIBLE, cotizar, enlaceWhatsApp, mensaje, pesos, type Pieza,
 } from '@/lib/cotizador'
 import AppDePrueba from './AppDePrueba'
 import s from './inicio.module.css'
@@ -23,7 +23,7 @@ function nota(piezas: Pieza[], conAgente: boolean): string {
     'El precio incluye tus datos ya cargados y una videollamada para enseñarle a tu equipo.',
     'El mes cubre servidor, copias de seguridad y arreglos.',
     piezas.includes('pag') && 'La pasarela te cobra aparte su comisión por cada pago.',
-    conAgente && 'El agente no está en este precio: lo cotizamos aparte cuando sepamos qué necesitas.',
+    conAgente && `El agente lo instalamos, actualizamos y manejamos nosotros. Su mes cubre servidor propio, IA y unas ${AGENTE.preguntas} preguntas al día.`,
     'Te damos el precio cerrado antes de empezar.',
   ].filter(Boolean).join(' ')
 }
@@ -60,7 +60,7 @@ export default function Armador({ children }: { children: React.ReactNode }) {
   const [conAgente, setConAgente] = useState(false)
   const telefono = useRef<HTMLDivElement>(null)
 
-  const cotizacion = cotizar(piezas)
+  const cotizacion = cotizar(piezas, conAgente)
   const otro = negocio === OTRO_NEGOCIO
   const nombre = otro ? propio.trim() || 'un negocio' : negocio
   // El restaurante es solo el ejemplo inicial: nadie lo envía si no lo eligió.
@@ -145,11 +145,11 @@ export default function Armador({ children }: { children: React.ReactNode }) {
               <legend>¿Cómo la quieres?</legend>
               {[
                 { valor: false, titulo: 'Solo la app', texto: 'Las piezas que escogiste, y ya.' },
-                { valor: true, titulo: 'La app con agente', texto: 'La solución completa: además le preguntas a tu negocio por chat.' },
+                { valor: true, titulo: 'La app con agente', texto: 'La solución completa: además le preguntas a tu negocio por chat. Nosotros lo instalamos y lo manejamos.', suma: `Suma ${pesos(AGENTE.instalacion)} y ${pesos(AGENTE.mensual)} al mes` },
               ].map(o => (
                 <label key={o.titulo}>
                   <input type="radio" name="modo" checked={conAgente === o.valor} onChange={() => elegirAgente(o.valor)} />
-                  <span><b>{o.titulo}</b>{o.texto}</span>
+                  <span><b>{o.titulo}</b>{o.texto}{o.suma && <strong>{o.suma}</strong>}</span>
                 </label>
               ))}
             </fieldset>
