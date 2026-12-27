@@ -1,22 +1,19 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import { PLATOS, cuenta, masVendidos, minutosDelReloj, momento, ventas } from '@/lib/carta'
+import { pesos } from '@/lib/cotizador'
 import Rocas from './Rocas'
 import { ATARDECER, PAISAJE, coloresDelCielo, limitar, mezclar, mezclarColor } from './cielo'
 import s from './inicio.module.css'
 
-const PLATOS = [
-  { nombre: 'Ajiaco', precio: '$28.000', tipo: 'fuerte', pedido: true },
-  { nombre: 'Limonada', precio: '$9.000', tipo: 'bebida', pedido: true },
-  { nombre: 'Mojarra frita', precio: '$34.000', tipo: 'fuerte', pedido: false },
-  { nombre: 'Natas', precio: '$12.000', tipo: 'postre', pedido: true },
-]
-const CUENTA = '$49.000'
+const CUENTA = pesos(cuenta(PLATOS))
+const RANKING = masVendidos(PLATOS)
 
 /** `queda` es la posición final de las tres columnas que sirven; las demás se caen. */
 const COLUMNAS: { celdas: string[]; queda?: number }[] = [
   { celdas: ['plato', ...PLATOS.map(p => p.nombre)], queda: 0 },
   { celdas: ['obs', '', 'ojo', '', ''] },
-  { celdas: ['precio', ...PLATOS.map(p => p.precio)], queda: 1 },
+  { celdas: ['precio', ...PLATOS.map(p => pesos(p.precio))], queda: 1 },
   { celdas: ['foto 2', '', '', '', ''] },
   { celdas: ['ref', 'x', '', 'x', ''] },
   { celdas: ['tipo', ...PLATOS.map(p => p.tipo)], queda: 2 },
@@ -31,7 +28,7 @@ const ANCHO_FINAL = 92.7
 const CAPITULOS = [
   {
     titulo: 'Tu app empieza esta misma tarde',
-    texto: 'Hacemos software pequeño para negocios que ya no caben en un Excel. Baja y mira pasar la tarde.',
+    texto: 'Hacemos software pequeño para negocios que ya no caben en un Excel. Solo la app, o con un agente que te ayuda a llevar el negocio. Baja y mira.',
   },
   {
     titulo: 'Leemos tu carta y quitamos lo que sobra',
@@ -49,8 +46,14 @@ const CAPITULOS = [
     titulo: 'Se va el sol y la mesa 4 ya pagó',
     texto: 'Paga desde su silla y a ti te llega el aviso. Pruebas esta primera versión y nos dices qué cambiar.',
   },
+  {
+    titulo: 'Cierras y le preguntas a tu negocio cómo le fue',
+    texto: 'Si quieres, a tu app le sumamos un agente: le escribes por WhatsApp o Telegram y te responde con cuentas, reportes o un Excel.',
+  },
 ]
 const ULTIMO = CAPITULOS.length - 1
+/** Capítulo en que la mesa paga; el siguiente ya es el cierre del día. */
+const PAGO = ULTIMO - 1
 const COLORES = coloresDelCielo(0)
 
 function moverColumnas(columnas: HTMLElement, avance: number) {
@@ -86,7 +89,10 @@ export default function Historia() {
 
     const pintar = (avance: number) => {
       const i = Math.min(ULTIMO, Math.floor(avance * CAPITULOS.length + 1e-6))
-      const p = quieto.matches ? i / ULTIMO : avance
+      const { tarde, noche } = quieto.matches
+        ? { tarde: Math.min(1, i / PAGO), noche: i === ULTIMO ? 1 : 0 }
+        : momento(avance, CAPITULOS.length)
+      const p = tarde
       const estilo = escena.current!.style
       coloresDelCielo(p).forEach((color, c) => estilo.setProperty(`--c${c}`, color))
       seccion.current!.style.backgroundColor = estilo.getPropertyValue('--c0')
@@ -96,7 +102,7 @@ export default function Historia() {
       sol.current!.setAttribute('fill', mezclarColor('#fff4d0', '#ffb71b', limitar((p - 0.3) / 0.35)))
       estrellas.current!.style.opacity = String(limitar((p - 0.8) / 0.2))
       ventanas.current!.style.opacity = String(limitar((p - 0.62) / 0.22))
-      const minutos = Math.round(120 + p * 270)
+      const minutos = minutosDelReloj(tarde, noche)
       hora.current!.textContent = `${Math.floor(minutos / 60)}:${String(minutos % 60).padStart(2, '0')}`
       moverColumnas(columnas.current!, quieto.matches ? 1 : limitar((p - 0.24) / 0.13))
       setCapitulo(i)
@@ -136,7 +142,7 @@ export default function Historia() {
   }, [])
 
   const pidiendo = capitulo >= 3
-  const pagada = capitulo === ULTIMO
+  const pagada = capitulo >= PAGO
 
   return (
     <section ref={seccion} className={s.hist} data-fondo="claro" data-fija="">
@@ -219,12 +225,40 @@ export default function Historia() {
                   <div key={p.nombre} className={s.fila}>
                     <span>
                       {p.nombre}
-                      <small>{p.precio}</small>
+                      <small>{pesos(p.precio)}</small>
                     </span>
                     {p.pedido && <em>Pedido</em>}
                   </div>
                 ))}
                 <div className={s.pagar}>{pagada ? 'Pago recibido' : `Pagar ${CUENTA}`}</div>
+              </div>
+
+              <div className={`${s.lin} ${s.chat} ${s.agente}`}>
+                <b>
+                  Tu negocio<small>Agente</small>
+                </b>
+                <div className={s.glo}>¿Cómo nos fue hoy?</div>
+                <div className={`${s.glo} ${s.el}`}>
+                  Vendiste <strong>{pesos(ventas(PLATOS))}</strong>
+                  <div className={s.barras}>
+                    {RANKING.map(p => (
+                      <div key={p.nombre}>
+                        <span>{p.nombre}</span>
+                        <i style={{ width: `${(p.vendidos / RANKING[0].vendidos) * 100}%` }} />
+                        <span>{p.vendidos}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className={s.glo}>Pásamelo en Excel</div>
+                <div className={`${s.glo} ${s.el}`}>
+                  <div className={s.xl}>
+                    <svg viewBox="0 0 24 24">
+                      <path d="M3 4h18v16H3zM3 10h18M3 15h18M10 4v16" />
+                    </svg>
+                    ventas_viernes.xlsx
+                  </div>
+                </div>
               </div>
             </div>
             <div className={s.toast}>

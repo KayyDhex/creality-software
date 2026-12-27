@@ -45,6 +45,16 @@ test('otro negocio usa lo que escribe el visitante', () => {
   )
 })
 
+test('el agente es opcional y solo se menciona si lo eligen', () => {
+  const armar = (...extra) => mensaje('una tienda', 'copiar pedidos', ['ped', 'inv'], ...extra)
+  assert.ok(!armar().includes('agente'))
+  assert.equal(
+    armar(true),
+    'Hola, tengo una tienda y quiero dejar de copiar pedidos. Armé una app con pedidos e inventario. También me interesa el agente. ¿Me dan el precio cerrado?',
+  )
+  assert.equal(mensaje('una tienda', 'perseguir gente', ['rec'], true), 'Hola, tengo una tienda y quiero dejar de perseguir gente. También me interesa el agente. ¿Me ayudan?')
+})
+
 test('el mensaje general no nombra ningún tipo de negocio', () => {
   for (const n of Object.keys(NEGOCIOS)) assert.ok(!MENSAJE_GENERAL.includes(n))
 })

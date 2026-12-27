@@ -16,19 +16,20 @@ function Botones({ nombres, activo, alTocar }: { nombres: string[]; activo?: (i:
 }
 
 /** La app que el visitante arma: cada pieza responde al toque, sin guardar nada. */
-export default function AppDePrueba({ negocio, piezas, nueva }: { negocio: string; piezas: Pieza[]; nueva: Pieza | null }) {
+export default function AppDePrueba({ negocio, piezas, nueva, conAgente }: { negocio: string; piezas: Pieza[]; nueva: Pieza | null; conAgente: boolean }) {
   const [inscritos, setInscritos] = useState(23)
   const [pagos, setPagos] = useState([true, false, false])
   const [cita, setCita] = useState(1)
   const [pedido, setPedido] = useState(0)
   const [existencias, setExistencias] = useState(14)
   const [avisar, setAvisar] = useState(true)
+  const [preguntado, setPreguntado] = useState(false)
   const hoja = useRef<HTMLDivElement>(null)
   const restaurante = negocio === 'un restaurante'
 
   useEffect(() => {
-    if (nueva) hoja.current!.scrollTop = hoja.current!.scrollHeight
-  }, [nueva])
+    if (nueva || conAgente) hoja.current!.scrollTop = hoja.current!.scrollHeight
+  }, [nueva, conAgente, preguntado])
 
   const contenido: Record<Pieza, React.ReactNode> = {
     ins: <><p>Inscritos <span>{inscritos}</span></p><Botones nombres={['Inscribir a alguien']} alTocar={() => setInscritos(n => n + 1)} /></>,
@@ -58,6 +59,16 @@ export default function AppDePrueba({ negocio, piezas, nueva }: { negocio: strin
     rec: <><p>Avisar un día antes</p><Botones nombres={[avisar ? 'Activado' : 'Apagado']} activo={() => avisar} alTocar={() => setAvisar(a => !a)} /></>,
   }
 
+  /** El agente contesta con lo que el visitante haya tocado en las demás piezas. */
+  const resumen: Record<Pieza, string> = {
+    ins: `Tienes ${inscritos} inscritos.`,
+    pag: `Pagaron ${pagos.filter(Boolean).length} de 3.`,
+    cit: `Tu cita es a las ${['9:00', '10:30', '3:00'][cita]}.`,
+    ped: ['Hay un pedido nuevo.', 'Hay un pedido listo.', 'El pedido ya salió.'][pedido],
+    inv: `Quedan ${existencias} en inventario.`,
+    rec: avisar ? 'Los recordatorios están activados.' : 'Los recordatorios están apagados.',
+  }
+
   return (
     <div ref={hoja} className={s.hoja} tabIndex={0} role="region" aria-label="Tu app">
       <header>{NEGOCIOS[negocio].app}</header>
@@ -65,6 +76,13 @@ export default function AppDePrueba({ negocio, piezas, nueva }: { negocio: strin
         piezas.map(p => <div key={p} className={`${s.mod} ${p === nueva ? s.nueva : ''}`}>{contenido[p]}</div>)
       ) : (
         <p className={s.vacio}>Toca una pieza para empezar.</p>
+      )}
+      {conAgente && piezas.length > 0 && (
+        <div className={`${s.mod} ${s.nueva}`}>
+          <p>Tu agente</p>
+          <Botones nombres={['¿Cómo vamos hoy?']} activo={() => preguntado} alTocar={() => setPreguntado(v => !v)} />
+          {preguntado && <p className={s.respuesta} role="status">{piezas.map(p => resumen[p]).join(' ')}</p>}
+        </div>
       )}
     </div>
   )

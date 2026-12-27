@@ -79,10 +79,12 @@ export function enLista(nombres: string[]): string {
 /** Para quien escribe sin haber armado nada: sirve para cualquier negocio. */
 export const MENSAJE_GENERAL = 'Hola, vi su página y quiero una app para mi negocio. ¿Me ayudan?'
 
-export function mensaje(negocio: string, dolor: string, piezas: Pieza[]): string {
+/** El agente es opcional y no tiene precio publicado: el mensaje solo avisa que le interesa. */
+export function mensaje(negocio: string, dolor: string, piezas: Pieza[], conAgente = false): string {
   const saludo = `Hola, tengo ${negocio} y quiero dejar de ${dolor}.`
-  if (!cotizar(piezas)) return `${saludo} ¿Me ayudan?`
-  return `${saludo} Armé una app con ${enLista(piezas.map(p => PIEZAS[p].toLowerCase()))}. ¿Me dan el precio cerrado?`
+  const agente = conAgente ? ' También me interesa el agente.' : ''
+  if (!cotizar(piezas)) return `${saludo}${agente} ¿Me ayudan?`
+  return `${saludo} Armé una app con ${enLista(piezas.map(p => PIEZAS[p].toLowerCase()))}.${agente} ¿Me dan el precio cerrado?`
 }
 
 export function enlaceWhatsApp(texto: string): string {
