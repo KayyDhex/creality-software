@@ -1,5 +1,8 @@
 import type { Pieza } from './cotizador'
 
+/** Lo que acompaña al texto de una sección. «demo» usa las pantallas de `lib/demos.ts`. */
+export type Dibujo = 'demo' | 'locales' | 'encaje' | 'crecer' | 'mensualidad' | 'dream-sports'
+
 /** Páginas que responden búsquedas concretas. Cada una nace de una pregunta real, no de cambiar una palabra. */
 export type Pagina = {
   slug: string
@@ -12,7 +15,7 @@ export type Pagina = {
   intro: string
   /** Piezas del ejemplo con precio. Sin ellas, la página compara todos los ejemplos. */
   piezas?: Pieza[]
-  secciones: { titulo: string; texto?: string; puntos?: [string, string][]; enlace?: [string, string] }[]
+  secciones: { titulo: string; texto?: string; puntos?: [string, string][]; enlace?: [string, string]; dibujo?: Dibujo; /** Para «locales»: un local por punto. */ locales?: string[] }[]
   preguntas: [string, string][]
   mensaje: string
 }
@@ -31,6 +34,7 @@ export const PAGINAS: Pagina[] = [
     secciones: [
       {
         titulo: 'Qué cambia en un viernes lleno',
+        dibujo: 'demo',
         puntos: [
           ['La carta vive en un código', 'Cambias un precio o quitas un plato agotado una sola vez, y todas las mesas lo ven.'],
           ['El pedido no se copia', 'Lo que el cliente escoge llega a la cocina tal cual, con el número de la mesa.'],
@@ -39,6 +43,7 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: 'Cuándo te conviene una app ya hecha',
+        dibujo: 'encaje',
         texto:
           'Si solo quieres una carta digital con pedidos, hay programas para restaurantes por mensualidad que ya lo resuelven y te salen mejor. Una app a la medida vale la pena cuando tu forma de atender no cabe en ellos: combos raros, varias sedes con cartas distintas, eventos, o pedidos que mezclan mesa, mostrador y domicilio.',
       },
@@ -63,6 +68,7 @@ export const PAGINAS: Pagina[] = [
     secciones: [
       {
         titulo: 'Lo que deja de hacerse a mano',
+        dibujo: 'demo',
         puntos: [
           ['Inscripciones', 'Cada alumno llena sus datos una vez. No hay que pasar formularios de papel a una hoja de cálculo.'],
           ['Pagos', 'Ves en una lista quién está al día y quién debe el mes, sin revisar pantallazos de transferencias.'],
@@ -71,6 +77,7 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: 'Dream Sports ya pasó por esto',
+        dibujo: 'dream-sports',
         texto:
           'Manejaba sus inscripciones con hojas de cálculo. Hoy sus inscripciones, usuarios y deportistas están en una plataforma propia que hicimos con ellos.',
         enlace: ['Mira el caso de Dream Sports', '/casos#dream-sports'],
@@ -96,6 +103,7 @@ export const PAGINAS: Pagina[] = [
     secciones: [
       {
         titulo: 'Pedidos e inventario en la misma cuenta',
+        dibujo: 'demo',
         puntos: [
           ['Un solo lugar para los pedidos', 'Los que llegan por WhatsApp, por teléfono o en el mostrador quedan en la misma lista.'],
           ['Existencias al día', 'Al registrar la venta, el producto se descuenta. Nadie promete algo que ya se acabó.'],
@@ -104,6 +112,7 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: '¿Tienda en línea o app a la medida?',
+        dibujo: 'encaje',
         texto:
           'Si lo que buscas es vender por internet con carrito y envíos, empieza por una plataforma de tienda en línea: es más barata y está lista hoy. Nosotros ayudamos cuando el enredo está por dentro: productos por peso o por medida, precios distintos para mayoristas, varias bodegas o pedidos por encargo.',
       },
@@ -128,6 +137,7 @@ export const PAGINAS: Pagina[] = [
     secciones: [
       {
         titulo: 'Una agenda que se cuida sola',
+        dibujo: 'demo',
         puntos: [
           ['Solo se ofrece lo que está libre', 'Dos personas no pueden quedarse con la misma hora.'],
           ['Cada servicio dura lo suyo', 'Una valoración y un control no ocupan el mismo tiempo, y la agenda lo sabe.'],
@@ -136,6 +146,7 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: 'Si solo necesitas una agenda, no nos contrates',
+        dibujo: 'encaje',
         texto:
           'Para un profesional con un solo horario, una app de agenda ya hecha cuesta mucho menos y hace bien el trabajo. A la medida tiene sentido cuando compartes consultorios, equipos o asistentes entre varios profesionales, o cuando la cita depende de algo que esas apps no manejan.',
       },
@@ -166,11 +177,13 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: 'Qué pagas cada mes',
+        dibujo: 'mensualidad',
         texto:
-          'La mensualidad cubre el servidor, las copias de seguridad y los arreglos. No cubre funciones nuevas, la comisión que cobra la pasarela por cada pago ni la factura electrónica.',
+          'La mensualidad es la misma para todas las apps y mantiene la tuya funcionando.',
       },
       {
         titulo: 'Cómo gastar menos',
+        dibujo: 'crecer',
         texto:
           'Empieza por la pieza que más tiempo te quita y úsala unas semanas. Lo que falta se ve solo, y muchas veces es menos de lo que imaginabas. Y si una app ya hecha te resuelve el problema por menos, te lo decimos.',
       },
@@ -194,6 +207,7 @@ export const PAGINAS: Pagina[] = [
     secciones: [
       {
         titulo: 'Cómo trabajamos',
+        dibujo: 'demo',
         puntos: [
           ['Nos cuentas por WhatsApp', 'Una foto del cuaderno o el Excel que usas hoy sirve más que un documento largo.'],
           ['Pruebas algo el mismo día', 'Te mandamos una primera versión para que la uses y nos digas qué cambiar.'],
@@ -202,11 +216,14 @@ export const PAGINAS: Pagina[] = [
       },
       {
         titulo: 'Qué es el desarrollo a la medida',
+        dibujo: 'encaje',
         texto:
           'Es hacer el programa a partir de cómo trabaja tu negocio, y no al revés. Un programa ya hecho trae funciones para todos y te pide acomodarte. Uno a la medida trae solo lo que usas, con tus nombres, tus precios y tus reglas.',
       },
       {
         titulo: 'Qué software hacemos',
+        dibujo: 'locales',
+        locales: ['apps-para-restaurantes', 'apps-para-consultorios', 'apps-para-tiendas'],
         puntos: [
           ['Pedidos y pagos', 'Para restaurantes y tiendas que hoy anotan en papel o copian mensajes de WhatsApp.'],
           ['Citas e inscripciones', 'Para consultorios, salones y academias que manejan cupos, horarios y pagos mensuales.'],

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { Miniatura } from '@/components/dibujos/Edificios'
 import { ARTICULOS } from '@/lib/articulos'
 import { PAGINAS } from '@/lib/paginas'
 import s from './paginas.module.css'
@@ -12,10 +13,10 @@ export default function Enlaces({ titulo, actual, children }: { titulo: string; 
         {children}
         <ul>
           {PAGINAS.filter(p => p.slug !== actual).map(p => (
-            <li key={p.slug}><Link href={`/${p.slug}`}>{p.enlace}</Link></li>
+            <li key={p.slug}><Link href={`/${p.slug}`}><Miniatura slug={p.slug} /><span>{p.enlace}</span></Link></li>
           ))}
           {ARTICULOS.map(a => (
-            <li key={a.slug}><Link href={`/blog/${a.slug}`}>{a.title}</Link></li>
+            <li key={a.slug}><Link href={`/blog/${a.slug}`}><Miniatura slug={a.slug} /><span>{a.title}</span></Link></li>
           ))}
         </ul>
       </div>

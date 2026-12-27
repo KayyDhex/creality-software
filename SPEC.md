@@ -15,6 +15,7 @@ Write each requirement as one row under its section, in this format. The fence k
 - G1 [draft, must] La página de inicio cuenta cómo un Excel se vuelve app en una tarde, deja armar una app por piezas con su precio, y lleva a WhatsApp. | gate: npm test
 - G2 [draft, must] Google encuentra el sitio por lo que la gente busca, no solo por el nombre: una página propia por tipo de negocio, por precio y por Facatativá, enlazadas desde el inicio y en el mapa del sitio. | gate: npm test
 - G3 [draft, must] Quien llega entiende qué más hacemos y con qué lo demostramos: una página de servicios con un ejemplo con y sin IA, una de casos que distingue clientes y proyectos propios, y ambas en el menú. | gate: npm test
+- G4 [draft, must] Las páginas de texto también muestran: cada página de búsqueda abre con un dibujo animado propio y deja ver la app funcionando, y cada artículo ilustra sus ideas. Todo queda quieto y completo para quien pide menos movimiento. | gate: npm test
 
 ## K · Constraints
 
