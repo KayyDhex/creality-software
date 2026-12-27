@@ -8,6 +8,7 @@ import Pie from '@/components/layout/Pie'
 import p from '@/components/paginas/paginas.module.css'
 import { CASOS } from '@/lib/casos'
 import { MENSAJE_GENERAL, enlaceWhatsApp } from '@/lib/cotizador'
+import aula from '@/public/projects/aula/clase.png'
 import dreamSports from '@/public/projects/dreamsports/Mockup_04.png'
 import tracktech from '@/public/projects/tracktech/Mockup.png'
 
@@ -29,7 +30,11 @@ export const metadata: Metadata = {
 const IMAGENES: Record<string, { src: StaticImageData; alt: string }> = {
   'dream-sports': { src: dreamSports, alt: 'Página web de Dream Sports en un portátil' },
   tracktech: { src: tracktech, alt: 'Pantalla de ingreso de la app de Tracktech en un iPhone' },
+  aula: { src: aula, alt: 'Una clase en Aula, con sus diapositivas y el control de asistencia' },
 }
+
+/** El portátil trae mucho aire alrededor; la captura de Aula no trae marco. */
+const MARCO: Record<string, string> = { 'dream-sports': s.portatil, aula: s.captura }
 
 export default function PaginaCasos() {
   return (
@@ -55,7 +60,7 @@ export default function PaginaCasos() {
                   <ul className={s.puntos}>{c.puntos.map(x => <li key={x}>{x}</li>)}</ul>
                   {c.enlace && <Link className={s.mas} href={c.enlace.href}>{c.enlace.texto}</Link>}
                 </div>
-                {imagen && <div className={`${s.imagen} ${c.slug === 'dream-sports' ? s.portatil : ''}`}><Image src={imagen.src} alt={imagen.alt} sizes="(max-width: 820px) 92vw, 560px" /></div>}
+                {imagen && <div className={`${s.imagen} ${MARCO[c.slug] ?? ''}`}><Image src={imagen.src} alt={imagen.alt} sizes="(max-width: 820px) 92vw, 560px" /></div>}
               </div>
             </article>
           )

@@ -46,7 +46,7 @@ export const CASOS: Caso[] = [
     titulo: 'Aula ordena las clases que dictamos',
     antes: 'Nadie nos la encargó. La hicimos para nuestras propias clases en la universidad.',
     hicimos: 'Una plataforma donde el profesor y los estudiantes ven lo mismo, sin perseguir archivos ni correos.',
-    puntos: ['Actividades y entregas', 'Notas y promedios', 'Material de cada clase'],
+    puntos: ['Actividades y entregas', 'Notas y promedios', 'Material de cada clase', 'Asistencia'],
   },
   {
     slug: 'tienda-de-barrio',
