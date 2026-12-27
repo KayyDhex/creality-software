@@ -5,7 +5,7 @@
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:12px;background:var(--am);color:var(--az);font-weight:750;font-size:18px;text-decoration:none;transition:transform .2s}
 .cta:hover{transform:translateY(-2px)}
 .cab{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px var(--g);pointer-events:none}
-.cab::after{content:'';position:absolute;inset:100% 0 auto;height:14px;background:inherit;mask:linear-gradient(#000,transparent)}
+.cab::before{content:'';position:absolute;inset:0 0 -16px;z-index:-1;background:color-mix(in srgb,var(--fondo) 80%,transparent);backdrop-filter:blur(var(--borroso));mask:linear-gradient(#000 calc(100% - 20px),transparent)}
 .cab>*{pointer-events:auto}
 .cab img{display:block;height:46px;width:auto;margin-left:-8px}
 .cab>a{display:block}
@@ -16,11 +16,18 @@
 .derecha{display:flex;align-items:center;gap:8px 26px}
 .nav{display:flex;gap:26px}
 .nav a,.abrir,.menu a{display:flex;align-items:center;min-height:44px;color:inherit;font-weight:700;font-size:17px;text-decoration:none}
+.nav a,.menu a{gap:9px}
+.cab svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .abrir,.menu:not(:popover-open){display:none}
-.cab .abrir{font-weight:700;font-size:17px;border:0;background:none;padding:0 4px}
+.cab .abrir{width:44px;justify-content:center;border:0;background:none;padding:0;margin-right:-9px}
+.cab .abrir svg{width:28px;height:28px}
+.abrir path{transform-origin:12px 12px;transition:transform .25s,opacity .15s}
+.abrir:has(+.menu:popover-open) path:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.abrir:has(+.menu:popover-open) path:nth-child(2){opacity:0}
+.abrir:has(+.menu:popover-open) path:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .menu{position:fixed;inset:66px var(--g) auto auto;margin:0;padding:8px 22px;border:0;border-radius:14px;background:#fff;color:var(--az);box-shadow:0 18px 40px -14px #000a}
-.menu a{min-height:52px;padding-right:48px;font-size:19px}
+.menu a{gap:14px;min-height:52px;padding-right:48px;font-size:19px}
 .cab.sinBoton .cta{opacity:0;pointer-events:none}
 .rej{max-width:1240px;margin:0 auto;padding:0 var(--g);display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px clamp(40px,8vw,120px);align-items:center}
 .tel{position:relative;width:300px;height:600px;border-radius:46px;background:#0c1220;padding:11px;box-shadow:0 40px 70px -24px #000a,inset 0 0 0 2px #47536b}
