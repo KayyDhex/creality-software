@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { cotizar, enLista, enlaceWhatsApp, mensaje, pesos, DOLORES, MENSAJE_GENERAL, NEGOCIOS, OTRO_NEGOCIO, TODO_A_MANO } from '../lib/cotizador.ts'
+import { cotizar, enLista, enlaceWhatsApp, mensaje, pesos, DOLORES, MENSAJE_GENERAL, MENSAJE_GRANDE, NEGOCIOS, OTRO_NEGOCIO, TODO_A_MANO } from '../lib/cotizador.ts'
 
 test('el restaurante del ejemplo cuesta lo acordado', () => {
   const c = cotizar(NEGOCIOS['un restaurante'].piezas)
@@ -53,6 +53,11 @@ test('el agente es opcional y solo se menciona si lo eligen', () => {
     'Hola, tengo una tienda y quiero dejar de copiar pedidos. Armé una app con pedidos e inventario. También me interesa el agente. ¿Me dan el precio cerrado?',
   )
   assert.equal(mensaje('una tienda', 'perseguir gente', ['rec'], true), 'Hola, tengo una tienda y quiero dejar de perseguir gente. También me interesa el agente. ¿Me ayudan?')
+})
+
+test('un proyecto grande llega con su propio mensaje', () => {
+  assert.notEqual(MENSAJE_GRANDE, MENSAJE_GENERAL)
+  assert.equal(new URL(enlaceWhatsApp(MENSAJE_GRANDE)).searchParams.get('text'), MENSAJE_GRANDE)
 })
 
 test('el mensaje general no nombra ningún tipo de negocio', () => {
