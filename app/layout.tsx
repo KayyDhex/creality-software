@@ -5,9 +5,9 @@ import './globals.css'
 const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' })
 
 const BASE_URL = 'https://www.crealitysoft.com'
-const TITULO = 'Software y apps a la medida | CReality Software, Facatativá'
+const TITULO = 'Software a la medida para pymes | CReality Software, Facatativá'
 const DESCRIPCION =
-  'Desarrollo de software a la medida en Facatativá para restaurantes, tiendas, academias y consultorios de toda Colombia. Arma tu app y mira cuánto cuesta.'
+  'Desarrollo de software a la medida para pequeñas y medianas empresas. Somos de Facatativá y trabajamos en toda Colombia. Arma tu app y mira cuánto cuesta.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
