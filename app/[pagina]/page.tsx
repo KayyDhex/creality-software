@@ -138,6 +138,7 @@ export default async function PaginaDeBusqueda({ params }: Props) {
             <section key={sec.titulo}>
               <h2>{sec.titulo}</h2>
               {sec.texto && <p>{sec.texto}</p>}
+              {sec.enlace && <p className={s.mas}><Link href={sec.enlace[1]}>{sec.enlace[0]}</Link></p>}
               {sec.puntos && (
                 <ul className={s.puntos}>
                   {sec.puntos.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}

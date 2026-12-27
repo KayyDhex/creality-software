@@ -80,7 +80,7 @@ Si quieres comparar, aquí está [cuánto cuesta una app a la medida](/cuanto-cu
 3. **Usa los dos a la vez unos días.** Si los números coinciden, ya puedes soltar el archivo.
 4. **Guarda el Excel viejo.** Déjalo quieto, solo para consultar.
 
-[Dream Sports](/apps-para-academias) empezó así, con sus inscripciones en hojas de cálculo. Hoy sus inscripciones, usuarios y deportistas están en una plataforma propia.
+[Dream Sports](/casos#dream-sports) empezó así, con sus inscripciones en hojas de cálculo. Hoy sus inscripciones, usuarios y deportistas están en una plataforma propia.
 `.trim(),
   },
 ]

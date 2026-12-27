@@ -13,10 +13,10 @@ test('cada artículo cabe en Google y no repite el título de una página', () =
 })
 
 test('los enlaces internos de los artículos existen', () => {
-  const rutas = new Set(['/', ...PAGINAS.map(p => `/${p.slug}`), ...ARTICULOS.map(a => `/blog/${a.slug}`)])
+  const rutas = new Set(['/', '/servicios', '/casos', ...PAGINAS.map(p => `/${p.slug}`), ...ARTICULOS.map(a => `/blog/${a.slug}`)])
   for (const a of ARTICULOS) {
     const internos = [...a.content.matchAll(/\]\((\/[^)]*)\)/g)].map(m => m[1])
     assert.ok(internos.length, a.slug)
-    for (const ruta of internos) assert.ok(rutas.has(ruta), `${a.slug}: ${ruta}`)
+    for (const ruta of internos) assert.ok(rutas.has(ruta.split('#')[0]), `${a.slug}: ${ruta}`)
   }
 })
