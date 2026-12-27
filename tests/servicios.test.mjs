@@ -14,9 +14,12 @@ test('los servicios están completos y no repiten mensaje de WhatsApp', () => {
   assert.equal(new Set(SERVICIOS.map(x => x.mensaje)).size, SERVICIOS.length)
 })
 
-test('lo propio no se muestra como cliente y la tienda no aparece hasta que exista', () => {
-  const estado = slug => CASOS.find(c => c.slug === slug).estado
-  assert.equal(estado('aula'), 'Proyecto propio')
+test('Dream Sports lleva a su sitio', () => {
+  assert.equal(CASOS.find(c => c.slug === 'dream-sports').sitio, 'https://www.dreamsportsinternational.com/')
+})
+
+test('la tienda no aparece hasta que exista y Aula no se presenta como cliente', () => {
+  assert.doesNotMatch(JSON.stringify(CASOS.find(c => c.slug === 'aula')), /cliente/i)
   assert.ok(!CASOS.some(c => /tienda/i.test(c.nombre)))
 })
 

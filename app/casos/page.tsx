@@ -14,7 +14,7 @@ import tracktech from '@/public/projects/tracktech/Mockup.png'
 
 const TITULO = 'Casos: Dream Sports, Tracktech y más'
 const DESCRIPCION =
-  'Trabajos de CReality Software: la plataforma web de Dream Sports, la app para iPhone de Tracktech y Aula, nuestra propia plataforma para clases.'
+  'Trabajos de CReality Software: la plataforma web de Dream Sports, la app para iPhone de Tracktech y Aula, una plataforma para clases con notas y asistencia.'
 
 export const metadata: Metadata = {
   title: TITULO,
@@ -44,22 +44,32 @@ export default function PaginaCasos() {
         <section className={p.portada} data-fondo="claro">
           <div className={p.ancho}>
             <h1>Lo que ya hicimos</h1>
-            <p className={p.intro}>Trabajos para clientes y proyectos propios. Cada uno dice cuál es.</p>
+            <p className={p.intro}>Qué pasaba antes, qué construimos y qué se puede hacer ahora.</p>
           </div>
         </section>
         {CASOS.map(c => {
           const imagen = IMAGENES[c.slug]
+          const foto = imagen && <Image src={imagen.src} alt={imagen.alt} sizes="(max-width: 820px) 92vw, 560px" />
           return (
             <article key={c.slug} id={c.slug} className={s.caso} data-fondo="claro">
               <div className={`${s.par} ${imagen ? '' : s.solo}`}>
                 <div>
-                  <p className={s.estado}><b>{c.estado}</b>{c.tipo}</p>
+                  <p className={s.tipo}>{c.tipo}</p>
                   <h2>{c.titulo}</h2>
                   <div className={s.texto}><p>{c.antes}</p><p>{c.hicimos}</p></div>
                   <ul className={s.puntos}>{c.puntos.map(x => <li key={x}>{x}</li>)}</ul>
-                  {c.enlace && <Link className={s.mas} href={c.enlace.href}>{c.enlace.texto}</Link>}
+                  {(c.sitio || c.enlace) && (
+                    <p className={s.mas}>
+                      {c.sitio && <a href={c.sitio} target="_blank" rel="noopener">Visitar el sitio de {c.nombre}</a>}
+                      {c.enlace && <Link href={c.enlace.href}>{c.enlace.texto}</Link>}
+                    </p>
+                  )}
                 </div>
-                {imagen && <div className={`${s.imagen} ${MARCO[c.slug] ?? ''}`}><Image src={imagen.src} alt={imagen.alt} sizes="(max-width: 820px) 92vw, 560px" /></div>}
+                {foto && (
+                  <div className={`${s.imagen} ${MARCO[c.slug] ?? ''}`}>
+                    {c.sitio ? <a href={c.sitio} target="_blank" rel="noopener" aria-label={`Visitar el sitio de ${c.nombre}`}>{foto}</a> : foto}
+                  </div>
+                )}
               </div>
             </article>
           )
