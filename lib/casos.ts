@@ -1,10 +1,7 @@
 /** Un caso solo dice lo que ya pasó. Lo que aún no está hecho no se publica. */
-export type Estado = 'Cliente' | 'Proyecto propio'
-
 export type Caso = {
   slug: string
   nombre: string
-  estado: Estado
   /** Qué se hizo, en palabras que alguien buscaría. */
   tipo: string
   titulo: string
@@ -14,24 +11,25 @@ export type Caso = {
   puntos: string[]
   /** Página de búsqueda relacionada, si la hay. */
   enlace?: { href: string; texto: string }
+  /** Sitio público del proyecto. */
+  sitio?: string
 }
 
 export const CASOS: Caso[] = [
   {
     slug: 'dream-sports',
     nombre: 'Dream Sports',
-    estado: 'Cliente',
     tipo: 'Página y plataforma web',
     titulo: 'Dream Sports dejó las hojas de cálculo',
     antes: 'Las inscripciones a sus eventos deportivos se llevaban a mano, en hojas de cálculo.',
     hicimos: 'Su página web y, por dentro, una plataforma para que su equipo maneje todo desde un solo lugar.',
     puntos: ['Inscripciones en línea', 'Usuarios y deportistas', 'Correos a todos los inscritos'],
     enlace: { href: '/apps-para-academias', texto: 'Mira cómo sería para tu academia' },
+    sitio: 'https://www.dreamsportsinternational.com/',
   },
   {
     slug: 'tracktech',
     nombre: 'Tracktech',
-    estado: 'Cliente',
     tipo: 'App para iPhone',
     titulo: 'Tracktech ve sus camiones desde el celular',
     antes: 'Para saber dónde iba cada camión había que llamar o esperar el reporte del final del día.',
@@ -41,11 +39,10 @@ export const CASOS: Caso[] = [
   {
     slug: 'aula',
     nombre: 'Aula',
-    estado: 'Proyecto propio',
-    tipo: 'Plataforma web',
-    titulo: 'Aula ordena las clases que dictamos',
-    antes: 'Nadie nos la encargó. La hicimos para nuestras propias clases en la universidad.',
-    hicimos: 'Una plataforma donde el profesor y los estudiantes ven lo mismo, sin perseguir archivos ni correos.',
+    tipo: 'Plataforma para clases',
+    titulo: 'Aula pone toda la clase en un solo lugar',
+    antes: 'Las notas en un Excel, las diapositivas en otra parte y la asistencia en una lista de papel.',
+    hicimos: 'Una plataforma donde el profesor y los estudiantes ven lo mismo. Se puede adaptar a una universidad, un colegio o una academia.',
     puntos: ['Actividades y entregas', 'Notas y promedios', 'Material de cada clase', 'Asistencia'],
   },
 ]

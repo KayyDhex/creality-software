@@ -8,10 +8,13 @@ import Cabecera from '@/components/layout/Cabecera'
 import Pie from '@/components/layout/Pie'
 import Enlaces from '@/components/paginas/Enlaces'
 import Adelanto from '@/components/servicios/Adelanto'
+import { CASOS } from '@/lib/casos'
 import { MENSAJE_GRANDE, enlaceWhatsApp } from '@/lib/cotizador'
 import dreamSports from '@/public/projects/dreamsports/Mockup_03.png'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
+
+const DREAM_SPORTS = CASOS.find(c => c.slug === 'dream-sports')!.sitio
 
 export default function Inicio() {
   return (
@@ -26,9 +29,12 @@ export default function Inicio() {
               <div>
                 <h2>Dream Sports también empezó con hojas de cálculo</h2>
                 <p>Hoy sus inscripciones, usuarios y deportistas están en una plataforma propia.</p>
+                <p><a href={DREAM_SPORTS} target="_blank" rel="noopener">Visitar su sitio</a></p>
                 <p><Link href="/casos">Mira este y otros casos</Link></p>
               </div>
-              <Image src={dreamSports} alt="Plataforma de Dream Sports en un portátil" sizes="(max-width: 820px) 92vw, 560px" />
+              <a href={DREAM_SPORTS} target="_blank" rel="noopener" aria-label="Visitar el sitio de Dream Sports">
+                <Image src={dreamSports} alt="Plataforma de Dream Sports en un portátil" sizes="(max-width: 820px) 92vw, 560px" />
+              </a>
             </div>
           </section>
           <Enlaces titulo="Desarrollo de software a la medida, desde Facatativá">
