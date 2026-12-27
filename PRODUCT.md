@@ -21,6 +21,7 @@ Lo que ya no cabe en un Excel y no encaja en una app hecha. Si una app ya hecha 
 ## Capabilities and Constraints
 
 - Piezas que se combinan: inscripciones, pagos, citas, pedidos, inventario y recordatorios.
+- Servicios: desarrollo web, CRM, chatbots para WhatsApp, apps móviles y agentes con IA (`lib/servicios.ts`). La IA es opcional en todos menos en los agentes.
 - Precios, plazos y mensualidad: `lib/cotizador.ts` es la única fuente. Son un «desde»; el precio cerrado se da al ver el caso.
 - La mensualidad cubre servidor, copias de seguridad y arreglos. No cubre cambios nuevos, la comisión de la pasarela ni la factura electrónica.
 - Promesa confirmada: una primera versión para probar el mismo día.
@@ -40,7 +41,10 @@ Lo que ya no cabe en un Excel y no encaja en una app hecha. Si una app ya hecha 
 ## Evidence on Hand
 
 - Dream Sports: plataforma de inscripciones y deportistas que reemplazó hojas de cálculo. Imágenes en `/public/projects/`.
-- Tracktech: app iOS de logística, hoy fuera de la página de inicio.
+- Tracktech: app iOS de rastreo de vehículos. Está en la página de casos.
+- Aula: plataforma propia para clases universitarias. No es un cliente.
+- Tienda de barrio: piloto en preparación. No aparece en la página de casos hasta que esté hecho.
+- Los casos viven en `lib/casos.ts`; cada uno dice si es cliente, proyecto propio.
 
 ## Product Principles
 
