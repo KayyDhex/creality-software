@@ -3,10 +3,15 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import s from '@/components/inicio/inicio.module.css'
 
-/** Toma el color y el botón de la sección que tiene debajo: `data-fondo` y `data-sin-boton`. */
+/**
+ * Toma el color y el botón de la sección que tiene debajo: `data-fondo` y `data-sin-boton`.
+ * También pinta su mismo fondo, para que los textos no se crucen con el logo al bajar.
+ * Una sección con `data-fija` no lo necesita mientras su escena siga quieta en pantalla.
+ */
 export default function Cabecera({ oscura = false }: { oscura?: boolean }) {
   const [oscuro, setOscuro] = useState(oscura)
   const [sinBoton, setSinBoton] = useState(false)
+  const [fondo, setFondo] = useState('transparent')
 
   useEffect(() => {
     const mirar = () => {
@@ -17,6 +22,8 @@ export default function Cabecera({ oscura = false }: { oscura?: boolean }) {
       if (!debajo) return
       setOscuro(debajo.dataset.fondo === 'oscuro')
       setSinBoton('sinBoton' in debajo.dataset)
+      const quieta = 'fija' in debajo.dataset && debajo.getBoundingClientRect().bottom >= innerHeight
+      setFondo(quieta ? 'transparent' : getComputedStyle(debajo).backgroundColor)
     }
     mirar()
     addEventListener('scroll', mirar, { passive: true })
@@ -28,7 +35,7 @@ export default function Cabecera({ oscura = false }: { oscura?: boolean }) {
   }, [])
 
   return (
-    <header className={`${s.cab} ${oscuro ? s.oscuro : ''} ${sinBoton ? s.sinBoton : ''}`}>
+    <header className={`${s.cab} ${oscuro ? s.oscuro : ''} ${sinBoton ? s.sinBoton : ''}`} style={{ backgroundColor: fondo }}>
       <Link href="/" aria-label="CReality Software, inicio">
         {/* eslint-disable-next-line @next/next/no-img-element -- un SVG no gana nada con next/image */}
         <img className={s.azul} src="/logos/Logo general.svg" alt="" width={146} height={46} />

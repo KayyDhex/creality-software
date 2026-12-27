@@ -1,4 +1,4 @@
-.pie{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#00112f,#0b3270);color:#fff;font:450 18px/1.5 var(--font-archivo),'Helvetica Neue',Arial,sans-serif;padding-bottom:clamp(210px,20vw,300px)}
+.pie{position:relative;isolation:isolate;overflow:hidden;background:#00112f linear-gradient(#00112f,#0b3270);color:#fff;font:450 18px/1.5 var(--font-archivo),'Helvetica Neue',Arial,sans-serif;padding-bottom:clamp(210px,20vw,300px)}
 .ciudad{position:absolute;inset:auto 0 0;width:100%;height:clamp(260px,27vw,440px);z-index:-1}
 .contenido{max-width:1240px;margin:0 auto;padding:clamp(56px,6vw,88px) max(4vw,16px) 0;display:flex;flex-wrap:wrap;gap:36px 72px;align-items:flex-start;justify-content:space-between}
 .contenido img{display:block;width:auto;height:64px;margin-left:-11px}

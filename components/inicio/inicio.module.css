@@ -5,6 +5,7 @@
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border:0;border-radius:12px;background:var(--am);color:var(--az);font-weight:750;font-size:18px;text-decoration:none;transition:transform .2s}
 .cta:hover{transform:translateY(-2px)}
 .cab{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:12px var(--g);pointer-events:none}
+.cab::after{content:'';position:absolute;inset:100% 0 auto;height:14px;background:inherit;mask:linear-gradient(#000,transparent)}
 .cab>*{pointer-events:auto}
 .cab img{display:block;height:46px;width:auto;margin-left:-8px}
 .cab a:first-child{display:block}
