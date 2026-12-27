@@ -91,8 +91,8 @@ body {
   box-shadow: 0 8px 32px rgba(0,0,0,0.2);
 }
 /* Blog prose styles — background uses --cr-deepnavy token */
-.prose-creality h2 {
-  font-family: var(--font-archivo), sans-serif; font-size: 24px; font-weight: 700;
+div.prose-creality h2 {
+  font-family: var(--font-archivo), sans-serif; font-size: 28px; line-height: 1.2; font-weight: 700;
   color: #fff; margin-top: 48px; margin-bottom: 16px;
   padding-bottom: 8px; border-bottom: 0.5px solid rgba(255,255,255,0.1);
 }
@@ -100,7 +100,7 @@ body {
   font-family: var(--font-archivo), sans-serif; font-size: 18px; font-weight: 700;
   color: rgba(255,255,255,0.9); margin-top: 32px; margin-bottom: 12px;
 }
-.prose-creality p { font-size: 16px; color: rgba(255,255,255,0.7); line-height: 1.75; margin-bottom: 16px; }
+.prose-creality p { font-size: 18px; color: rgba(255,255,255,0.88); line-height: 1.75; margin-bottom: 16px; }
 .prose-creality code {
   background: rgba(69,132,171,0.15); color: #4584ab;
   border-radius: 4px; padding: 2px 6px; font-size: 0.875em;
@@ -111,13 +111,16 @@ body {
 }
 .prose-creality pre code { background: none; color: rgba(255,255,255,0.8); padding: 0; }
 .prose-creality a {
-  color: #4584ab; text-decoration: none;
-  border-bottom: 1px solid rgba(69,132,171,0.3);
+  color: #8cc8ee; text-decoration: none;
+  border-bottom: 1px solid rgba(140,200,238,0.5);
 }
 .prose-creality blockquote {
   border-left: 3px solid #4584ab; padding-left: 20px;
   color: rgba(255,255,255,0.5); font-style: italic; margin: 24px 0;
 }
 .prose-creality ul { list-style: none; padding: 0; margin-bottom: 16px; }
-.prose-creality ul li { color: rgba(255,255,255,0.7); margin-bottom: 6px; padding-left: 16px; position: relative; }
+.prose-creality ol { list-style: decimal; padding-left: 24px; margin-bottom: 16px; }
+.prose-creality ol li { font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.88); margin-bottom: 10px; padding-left: 4px; }
+.prose-creality strong { color: #fff; font-weight: 700; }
+.prose-creality ul li { font-size: 18px; line-height: 1.7; color: rgba(255,255,255,0.88); margin-bottom: 6px; padding-left: 16px; position: relative; }
 .prose-creality ul li::before { content: '·'; position: absolute; left: 0; color: #4584ab; font-weight: 700; }

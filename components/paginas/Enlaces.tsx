@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { ARTICULOS } from '@/lib/articulos'
 import { PAGINAS } from '@/lib/paginas'
 import s from './paginas.module.css'
 
@@ -12,6 +13,9 @@ export default function Enlaces({ titulo, actual, children }: { titulo: string; 
         <ul>
           {PAGINAS.filter(p => p.slug !== actual).map(p => (
             <li key={p.slug}><Link href={`/${p.slug}`}>{p.enlace}</Link></li>
+          ))}
+          {ARTICULOS.map(a => (
+            <li key={a.slug}><Link href={`/blog/${a.slug}`}>{a.title}</Link></li>
           ))}
         </ul>
       </div>

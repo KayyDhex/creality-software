@@ -12,7 +12,7 @@ export type Pagina = {
   intro: string
   /** Piezas del ejemplo con precio. Sin ellas, la página compara todos los ejemplos. */
   piezas?: Pieza[]
-  secciones: { titulo: string; texto?: string; puntos?: [string, string][] }[]
+  secciones: { titulo: string; texto?: string; puntos?: [string, string][]; enlace?: [string, string] }[]
   preguntas: [string, string][]
   mensaje: string
 }
@@ -73,6 +73,7 @@ export const PAGINAS: Pagina[] = [
         titulo: 'Dream Sports ya pasó por esto',
         texto:
           'Manejaba sus inscripciones con hojas de cálculo. Hoy sus inscripciones, usuarios y deportistas están en una plataforma propia que hicimos con ellos.',
+        enlace: ['Mira el caso de Dream Sports', '/casos#dream-sports'],
       },
     ],
     preguntas: [
