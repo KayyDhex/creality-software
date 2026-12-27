@@ -9,6 +9,8 @@ export const PIEZAS: Record<Pieza, string> = {
   rec: 'Recordatorios',
 }
 
+export const OTRO_NEGOCIO = 'otro negocio'
+
 export const NEGOCIOS: Record<string, { app: string; piezas: Pieza[] }> = {
   'un restaurante': { app: 'Mi restaurante', piezas: ['ped', 'pag'] },
   'una academia': { app: 'Mi academia', piezas: ['ins', 'pag', 'rec'] },
@@ -16,15 +18,20 @@ export const NEGOCIOS: Record<string, { app: string; piezas: Pieza[] }> = {
   'un consultorio': { app: 'Mi consultorio', piezas: ['cit', 'rec'] },
   'un salón de belleza': { app: 'Mi salón', piezas: ['cit', 'pag'] },
   'una idea personal': { app: 'Mi app', piezas: ['cit', 'rec'] },
+  [OTRO_NEGOCIO]: { app: 'Mi negocio', piezas: ['pag', 'inv'] },
 }
 
-export const DOLORES: Record<string, Pieza> = {
+export const TODO_A_MANO = 'hacer todo a mano'
+
+/** Lo que el visitante quiere dejar de hacer y la pieza que lo resuelve; null si es general. */
+export const DOLORES: Record<string, Pieza | null> = {
   'cobrar a mano': 'pag',
   'anotar en papel': 'ins',
   'cruzar las citas': 'cit',
   'copiar pedidos': 'ped',
   'contar inventario': 'inv',
   'perseguir gente': 'rec',
+  [TODO_A_MANO]: null,
 }
 
 /** Precios en pesos colombianos: una base fija más lo que suma cada pieza. */
@@ -68,6 +75,9 @@ export function enLista(nombres: string[]): string {
   const ultimo = nombres[nombres.length - 1]
   return nombres.slice(0, -1).join(', ') + (/^h?i/i.test(ultimo) ? ' e ' : ' y ') + ultimo
 }
+
+/** Para quien escribe sin haber armado nada: sirve para cualquier negocio. */
+export const MENSAJE_GENERAL = 'Hola, vi su página y quiero una app para mi negocio. ¿Me ayudan?'
 
 export function mensaje(negocio: string, dolor: string, piezas: Pieza[]): string {
   const saludo = `Hola, tengo ${negocio} y quiero dejar de ${dolor}.`

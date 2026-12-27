@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { cotizar, enLista, enlaceWhatsApp, mensaje, pesos, NEGOCIOS } from '../lib/cotizador.ts'
+import { cotizar, enLista, enlaceWhatsApp, mensaje, pesos, DOLORES, MENSAJE_GENERAL, NEGOCIOS, OTRO_NEGOCIO, TODO_A_MANO } from '../lib/cotizador.ts'
 
 test('el restaurante del ejemplo cuesta lo acordado', () => {
   const c = cotizar(NEGOCIOS['un restaurante'].piezas)
@@ -35,4 +35,16 @@ test('el enlace de WhatsApp lleva el número y el mensaje completo', () => {
     url.searchParams.get('text'),
     'Hola, tengo un restaurante y quiero dejar de cobrar a mano. Armé una app con pedidos y pagos. ¿Me dan el precio cerrado?',
   )
+})
+
+test('otro negocio usa lo que escribe el visitante', () => {
+  assert.equal(DOLORES[TODO_A_MANO], null)
+  assert.equal(
+    mensaje('una ferretería', TODO_A_MANO, NEGOCIOS[OTRO_NEGOCIO].piezas),
+    'Hola, tengo una ferretería y quiero dejar de hacer todo a mano. Armé una app con pagos e inventario. ¿Me dan el precio cerrado?',
+  )
+})
+
+test('el mensaje general no nombra ningún tipo de negocio', () => {
+  for (const n of Object.keys(NEGOCIOS)) assert.ok(!MENSAJE_GENERAL.includes(n))
 })

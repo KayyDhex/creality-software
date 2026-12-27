@@ -46,7 +46,7 @@ export default async function BlogPage() {
           )}
         </section>
       </main>
-      <Pie oscuro />
+      <Pie />
     </div>
   )
 }
