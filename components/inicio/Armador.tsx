@@ -15,7 +15,7 @@ const ICONOS: Record<Pieza, string> = {
   rec: 'M15 4a8 8 0 0 0-8 8v6l-3 4h22l-3-4v-6a8 8 0 0 0-8-8zM12 26h6',
 }
 
-function nota(piezas: Pieza[]): string {
+function nota(piezas: Pieza[], conAgente: boolean): string {
   if (!piezas.length) return 'Toca una pieza para ver cuánto cuesta.'
   if (!cotizar(piezas))
     return 'Si solo necesitas recordatorios, no nos contrates: una app de agenda ya hecha te sale mucho más barata. Nosotros los sumamos cuando ya hay algo más que resolver.'
@@ -23,6 +23,7 @@ function nota(piezas: Pieza[]): string {
     'El precio incluye tus datos ya cargados y una videollamada para enseñarle a tu equipo.',
     'El mes cubre servidor, copias de seguridad y arreglos.',
     piezas.includes('pag') && 'La pasarela te cobra aparte su comisión por cada pago.',
+    conAgente && 'El agente no está en este precio: lo cotizamos aparte cuando sepamos qué necesitas.',
     'Te damos el precio cerrado antes de empezar.',
   ].filter(Boolean).join(' ')
 }
@@ -56,13 +57,14 @@ export default function Armador({ children }: { children: React.ReactNode }) {
   const [dolor, setDolor] = useState('cobrar a mano')
   const [piezas, setPiezas] = useState<Pieza[]>(NEGOCIOS['un restaurante'].piezas)
   const [nueva, setNueva] = useState<Pieza | null>(null)
+  const [conAgente, setConAgente] = useState(false)
   const telefono = useRef<HTMLDivElement>(null)
 
   const cotizacion = cotizar(piezas)
   const otro = negocio === OTRO_NEGOCIO
   const nombre = otro ? propio.trim() || 'un negocio' : negocio
   // El restaurante es solo el ejemplo inicial: nadie lo envía si no lo eligió.
-  const texto = tocado ? mensaje(nombre, dolor, piezas) : MENSAJE_GENERAL
+  const texto = tocado ? mensaje(nombre, dolor, piezas, conAgente) : MENSAJE_GENERAL
 
   const elegirNegocio = (valor: string) => {
     const propias = NEGOCIOS[valor].piezas
@@ -83,6 +85,11 @@ export default function Armador({ children }: { children: React.ReactNode }) {
       setPiezas([...piezas, pieza])
       setNueva(pieza)
     }
+  }
+  const elegirAgente = (valor: boolean) => {
+    setTocado(true)
+    setConAgente(valor)
+    setNueva(null)
   }
   const alternar = (pieza: Pieza, boton: HTMLElement) => {
     setTocado(true)
@@ -134,6 +141,19 @@ export default function Armador({ children }: { children: React.ReactNode }) {
               ))}
             </div>
 
+            <fieldset className={s.modo}>
+              <legend>¿Cómo la quieres?</legend>
+              {[
+                { valor: false, titulo: 'Solo la app', texto: 'Las piezas que escogiste, y ya.' },
+                { valor: true, titulo: 'La app con agente', texto: 'La solución completa: además le preguntas a tu negocio por chat.' },
+              ].map(o => (
+                <label key={o.titulo}>
+                  <input type="radio" name="modo" checked={conAgente === o.valor} onChange={() => elegirAgente(o.valor)} />
+                  <span><b>{o.titulo}</b>{o.texto}</span>
+                </label>
+              ))}
+            </fieldset>
+
             <div className={s.pre} aria-live="polite">
               {cotizacion && (
                 <>
@@ -142,13 +162,13 @@ export default function Armador({ children }: { children: React.ReactNode }) {
                   <div><span>Lista en</span><b>{cotizacion.semanas} {cotizacion.semanas > 1 ? 'semanas' : 'semana'}</b></div>
                 </>
               )}
-              <p>{nota(piezas)}</p>
+              <p>{nota(piezas, conAgente)}</p>
             </div>
           </div>
 
           <div ref={telefono} className={s.tel}>
             <div className={s.pan}>
-              <AppDePrueba negocio={negocio} piezas={piezas} nueva={nueva} />
+              <AppDePrueba negocio={negocio} piezas={piezas} nueva={nueva} conAgente={conAgente} />
             </div>
           </div>
         </div>
