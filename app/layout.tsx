@@ -5,9 +5,9 @@ import './globals.css'
 const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' })
 
 const BASE_URL = 'https://www.crealitysoft.com'
-const TITULO = 'Apps a la medida para negocios pequeños | CReality Software'
+const TITULO = 'Software a la medida para pymes | CReality Software, Facatativá'
 const DESCRIPCION =
-  'Hacemos apps a la medida para restaurantes, academias, tiendas y consultorios que ya no caben en un Excel. Arma la tuya y mira desde cuánto cuesta.'
+  'Desarrollo de software a la medida para pequeñas y medianas empresas. Somos de Facatativá y trabajamos en toda Colombia. Arma tu app y mira cuánto cuesta.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
@@ -48,14 +48,19 @@ const jsonLd = {
         addressRegion: 'Cundinamarca',
         addressCountry: 'CO',
       },
-      areaServed: { '@type': 'Country', name: 'Colombia' },
-      knowsAbout: ['Desarrollo de software a la medida', 'Apps para restaurantes', 'Apps para pequeñas empresas'],
+      areaServed: [
+        { '@type': 'City', name: 'Facatativá' },
+        { '@type': 'AdministrativeArea', name: 'Cundinamarca' },
+        { '@type': 'Country', name: 'Colombia' },
+      ],
+      knowsAbout: ['Desarrollo de software a la medida', 'Desarrollo de apps a la medida', 'Apps para restaurantes', 'Apps para pequeñas empresas'],
       sameAs: ['https://www.instagram.com/creality.sof/', 'https://www.linkedin.com/company/creality-software/'],
     },
     {
       '@type': 'WebSite',
       '@id': `${BASE_URL}/#sitio`,
       name: 'CReality Software',
+      alternateName: ['CRealitySoft', 'crealitysoft.com'],
       url: BASE_URL,
       inLanguage: 'es-CO',
       publisher: { '@id': `${BASE_URL}/#negocio` },
