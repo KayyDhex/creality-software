@@ -1,4 +1,5 @@
 import type { Post } from '@/lib/posts'
+import { Portada } from '@/components/dibujos/Articulo'
 import TagBadge from './TagBadge'
 
 function fmt(d: string) {
@@ -23,6 +24,7 @@ export default function PostHeader({ post }: { post: Post }) {
         {post.published_at && <span>{fmt(post.published_at)}</span>}
         {post.reading_time && <><span>·</span><span>{post.reading_time} min de lectura</span></>}
       </div>
+      {!post.cover_image && <div className="mt-8"><Portada slug={post.slug} /></div>}
       {post.cover_image && (
         <img src={post.cover_image} alt={post.title}
           className="w-full rounded-2xl mt-8 object-cover" style={{ maxHeight: 400 }} />

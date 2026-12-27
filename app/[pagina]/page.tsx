@@ -3,10 +3,15 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import inicio from '@/components/inicio/inicio.module.css'
 import Cabecera from '@/components/layout/Cabecera'
+import Demo from '@/components/dibujos/Demo'
+import { Escena, Miniatura } from '@/components/dibujos/Edificios'
+import { DibujoDeSeccion, Local } from '@/components/dibujos/Secciones'
+import Torre from '@/components/dibujos/Torre'
 import Pie from '@/components/layout/Pie'
 import Enlaces from '@/components/paginas/Enlaces'
 import s from '@/components/paginas/paginas.module.css'
 import { PIEZAS, cotizar, enLista, enlaceWhatsApp, pesos, type Pieza } from '@/lib/cotizador'
+import { DEMOS } from '@/lib/demos'
 import { PAGINAS } from '@/lib/paginas'
 
 const BASE_URL = 'https://www.crealitysoft.com'
@@ -69,7 +74,12 @@ function Comparacion() {
             const c = cotizar(p.piezas!)!
             return (
               <tr key={p.slug}>
-                <th scope="row"><Link href={`/${p.slug}`}>{p.enlace}</Link><small>Con {nombres(p.piezas!)}</small></th>
+                <th scope="row">
+                  <span className={s.conLocal}>
+                    <Miniatura slug={p.slug} />
+                    <span><Link href={`/${p.slug}`}>{p.enlace}</Link><small>Con {nombres(p.piezas!)}</small></span>
+                  </span>
+                </th>
                 <td>{pesos(c.desde)}</td>
                 <td>{enSemanas(c.semanas)}</td>
               </tr>
@@ -114,8 +124,9 @@ export default async function PaginaDeBusqueda({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Cabecera />
       <main>
-        <section className={s.portada} data-fondo="claro">
+        <section className={`${s.portada} ${s.conEscena} ${p.slug === 'desarrollo-de-software-facatativa' ? s.conPueblo : ''}`} data-fondo="claro">
           <div className={s.ancho}>
+            <div>
             <nav className={s.miga} aria-label="Ruta"><Link href="/">Inicio</Link> / {p.enlace}</nav>
             <h1>{p.h1}</h1>
             <p className={s.intro}>{p.intro}</p>
@@ -123,6 +134,8 @@ export default async function PaginaDeBusqueda({ params }: Props) {
               <a className={inicio.cta} href={enlaceWhatsApp(p.mensaje)} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>
               <Link href="/#arma">Armar mi app y ver el precio</Link>
             </div>
+            </div>
+            <div className={s.escena}>{p.slug === 'cuanto-cuesta-una-app' ? <Torre /> : <Escena slug={p.slug} />}</div>
           </div>
         </section>
 
@@ -134,18 +147,28 @@ export default async function PaginaDeBusqueda({ params }: Props) {
         </section>
 
         <div className={`${s.ancho} ${s.cuerpo}`} data-fondo="claro">
-          {p.secciones.map(sec => (
-            <section key={sec.titulo}>
-              <h2>{sec.titulo}</h2>
-              {sec.texto && <p>{sec.texto}</p>}
-              {sec.enlace && <p className={s.mas}><Link href={sec.enlace[1]}>{sec.enlace[0]}</Link></p>}
-              {sec.puntos && (
-                <ul className={s.puntos}>
-                  {sec.puntos.map(([t, d]) => <li key={t}><h3>{t}</h3><p>{d}</p></li>)}
-                </ul>
-              )}
-            </section>
-          ))}
+          {p.secciones.map(sec => {
+            const alLado = sec.dibujo && !sec.puntos
+            const texto = (
+              <>
+                <h2>{sec.titulo}</h2>
+                {sec.texto && <p>{sec.texto}</p>}
+                {sec.enlace && <p className={s.mas}><Link href={sec.enlace[1]}>{sec.enlace[0]}</Link></p>}
+              </>
+            )
+            return (
+              <section key={sec.titulo} className={alLado ? s.alLado : undefined}>
+                {alLado ? <div>{texto}</div> : texto}
+                {alLado && <DibujoDeSeccion nombre={sec.dibujo!} />}
+                {sec.puntos && sec.dibujo === 'demo' && <Demo puntos={sec.puntos} pantallas={DEMOS[p.slug]} />}
+                {sec.puntos && sec.dibujo !== 'demo' && (
+                  <ul className={s.puntos}>
+                    {sec.puntos.map(([t, d], i) => <li key={t}>{sec.locales && <Local slug={sec.locales[i]} />}<h3>{t}</h3><p>{d}</p></li>)}
+                  </ul>
+                )}
+              </section>
+            )
+          })}
           <section>
             <h2>Preguntas frecuentes</h2>
             <dl className={s.preguntas}>
