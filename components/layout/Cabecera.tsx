@@ -1,0 +1,41 @@
+'use client'
+import Link from 'next/link'
+import { useEffect, useState } from 'react'
+import s from '@/components/inicio/inicio.module.css'
+
+/** Toma el color y el botón de la sección que tiene debajo: `data-fondo` y `data-sin-boton`. */
+export default function Cabecera({ oscura = false }: { oscura?: boolean }) {
+  const [oscuro, setOscuro] = useState(oscura)
+  const [sinBoton, setSinBoton] = useState(false)
+
+  useEffect(() => {
+    const mirar = () => {
+      const debajo = [...document.querySelectorAll<HTMLElement>('[data-fondo]')].find(el => {
+        const r = el.getBoundingClientRect()
+        return r.top <= 40 && r.bottom > 40
+      })
+      if (!debajo) return
+      setOscuro(debajo.dataset.fondo === 'oscuro')
+      setSinBoton('sinBoton' in debajo.dataset)
+    }
+    mirar()
+    addEventListener('scroll', mirar, { passive: true })
+    addEventListener('cambio-de-fondo', mirar)
+    return () => {
+      removeEventListener('scroll', mirar)
+      removeEventListener('cambio-de-fondo', mirar)
+    }
+  }, [])
+
+  return (
+    <header className={`${s.cab} ${oscuro ? s.oscuro : ''} ${sinBoton ? s.sinBoton : ''}`}>
+      <Link href="/" aria-label="CReality Software, inicio">
+        {/* eslint-disable-next-line @next/next/no-img-element -- un SVG no gana nada con next/image */}
+        <img className={s.azul} src="/logos/Logo general.svg" alt="" width={146} height={46} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className={s.blanco} src="/logos/Logo blanco.svg" alt="" width={146} height={46} />
+      </Link>
+      <Link className={s.cta} href="/#arma" tabIndex={sinBoton ? -1 : undefined}>Arma tu app</Link>
+    </header>
+  )
+}

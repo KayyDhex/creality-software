@@ -11,7 +11,7 @@ export default function PostHeader({ post }: { post: Post }) {
       <div className="flex flex-wrap gap-2 mb-6">
         {post.tags.map(t => <TagBadge key={t} tag={t} />)}
       </div>
-      <h1 style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 'clamp(28px, 4vw, 48px)', color: '#fff', lineHeight: 1.1, letterSpacing: '-0.02em', marginBottom: 16 }}>
+      <h1 style={{ fontFamily: 'var(--font-archivo), sans-serif', fontWeight: 700, fontSize: 'clamp(28px, 4vw, 48px)', color: '#fff', lineHeight: 1.1, letterSpacing: '-0.02em', marginBottom: 16 }}>
         {post.title}
       </h1>
       {post.excerpt && (

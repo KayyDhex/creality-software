@@ -12,6 +12,7 @@ Write each requirement as one row under its section, in this format. The fence k
 ```
 
 ## G · Goals: what the client asked for
+- G1 [draft, must] La página de inicio cuenta cómo un Excel se vuelve app en una tarde, deja armar una app por piezas con su precio, y lleva a WhatsApp. | gate: npm test
 
 ## K · Constraints
 

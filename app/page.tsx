@@ -1,33 +1,33 @@
-import PageLoader from '@/components/layout/PageLoader'
-import Navbar from '@/components/layout/Navbar'
-import Footer from '@/components/layout/Footer'
-import Hero from '@/components/sections/Hero'
-import TechMarquee from '@/components/sections/TechMarquee'
-import Problem from '@/components/sections/Problem'
-import Services from '@/components/sections/Services'
-import Differentiators from '@/components/sections/Differentiators'
-import Process from '@/components/sections/Process'
-import Projects from '@/components/sections/Projects'
-import BlogPreview from '@/components/blog/BlogPreview'
-import Contact from '@/components/sections/Contact'
+import type { Metadata } from 'next'
+import Image from 'next/image'
+import Armador from '@/components/inicio/Armador'
+import Historia from '@/components/inicio/Historia'
+import s from '@/components/inicio/inicio.module.css'
+import Cabecera from '@/components/layout/Cabecera'
+import Pie from '@/components/layout/Pie'
+import dreamSports from '@/public/projects/dreamsports/Mockup_03.png'
 
-export default function Home() {
+export const metadata: Metadata = { alternates: { canonical: '/' } }
+
+export default function Inicio() {
   return (
-    <>
-      <PageLoader />
-      <Navbar />
+    <div className={s.sitio}>
+      <Cabecera />
       <main>
-        <Hero />
-        <TechMarquee />
-        <Problem />
-        <Services />
-        <Differentiators />
-        <Process />
-        <Projects />
-        <BlogPreview />
-        <Contact />
+        <Historia />
+        <Armador>
+          <section className={s.caso} data-fondo="claro">
+            <div className={s.dos}>
+              <div>
+                <h2>Dream Sports también empezó con hojas de cálculo</h2>
+                <p>Hoy sus inscripciones, usuarios y deportistas están en una plataforma propia.</p>
+              </div>
+              <Image src={dreamSports} alt="Plataforma de Dream Sports en un portátil" sizes="(max-width: 820px) 92vw, 560px" />
+            </div>
+          </section>
+        </Armador>
       </main>
-      <Footer />
-    </>
+      <Pie />
+    </div>
   )
 }

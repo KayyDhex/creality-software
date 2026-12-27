@@ -1,0 +1,71 @@
+'use client'
+import { useEffect, useRef, useState } from 'react'
+import { NEGOCIOS, type Pieza } from '@/lib/cotizador'
+import s from './inicio.module.css'
+
+function Botones({ nombres, activo, alTocar }: { nombres: string[]; activo?: (i: number) => boolean; alTocar: (i: number) => void }) {
+  return (
+    <div>
+      {nombres.map((nombre, i) => (
+        <button key={i} type="button" className={activo?.(i) ? s.si : undefined} aria-pressed={activo?.(i)} onClick={() => alTocar(i)}>
+          {nombre}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** La app que el visitante arma: cada pieza responde al toque, sin guardar nada. */
+export default function AppDePrueba({ negocio, piezas, nueva }: { negocio: string; piezas: Pieza[]; nueva: Pieza | null }) {
+  const [inscritos, setInscritos] = useState(23)
+  const [pagos, setPagos] = useState([true, false, false])
+  const [cita, setCita] = useState(1)
+  const [pedido, setPedido] = useState(0)
+  const [existencias, setExistencias] = useState(14)
+  const [avisar, setAvisar] = useState(true)
+  const hoja = useRef<HTMLDivElement>(null)
+  const restaurante = negocio === 'un restaurante'
+
+  useEffect(() => {
+    if (nueva) hoja.current!.scrollTop = hoja.current!.scrollHeight
+  }, [nueva])
+
+  const contenido: Record<Pieza, React.ReactNode> = {
+    ins: <><p>Inscritos <span>{inscritos}</span></p><Botones nombres={['Inscribir a alguien']} alTocar={() => setInscritos(n => n + 1)} /></>,
+    pag: (
+      <>
+        <p>Pagos <span>{pagos.filter(Boolean).length} de 3</span></p>
+        <Botones
+          nombres={restaurante ? ['Mesa 1', 'Mesa 2', 'Mesa 3'] : ['Ana', 'Luis', 'Sara']}
+          activo={i => pagos[i]}
+          alTocar={i => setPagos(ps => ps.map((p, j) => (j === i ? !p : p)))}
+        />
+      </>
+    ),
+    cit: <><p>Citas de hoy</p><Botones nombres={['9:00', '10:30', '3:00']} activo={i => cita === i} alTocar={setCita} /></>,
+    ped: (
+      <>
+        <p>{restaurante ? 'Pedido de la mesa 4' : 'Pedido de Marta'}</p>
+        <Botones nombres={['Nuevo', 'Listo', restaurante ? 'Servido' : 'Enviado']} activo={i => pedido === i} alTocar={setPedido} />
+      </>
+    ),
+    inv: (
+      <>
+        <p>{restaurante ? 'Limonadas' : 'Camisetas'} <span>{existencias}</span></p>
+        <Botones nombres={['Quitar', 'Agregar']} alTocar={i => setExistencias(n => Math.max(0, n + (i ? 1 : -1)))} />
+      </>
+    ),
+    rec: <><p>Avisar un día antes</p><Botones nombres={[avisar ? 'Activado' : 'Apagado']} activo={() => avisar} alTocar={() => setAvisar(a => !a)} /></>,
+  }
+
+  return (
+    <div ref={hoja} className={s.hoja} tabIndex={0} role="region" aria-label="Tu app">
+      <header>{NEGOCIOS[negocio].app}</header>
+      {piezas.length ? (
+        piezas.map(p => <div key={p} className={`${s.mod} ${p === nueva ? s.nueva : ''}`}>{contenido[p]}</div>)
+      ) : (
+        <p className={s.vacio}>Toca una pieza para empezar.</p>
+      )}
+    </div>
+  )
+}

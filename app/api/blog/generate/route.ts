@@ -4,7 +4,7 @@ import { supabase } from '@/lib/supabase'
 // ponytail: secret-guarded endpoint — never auto-publishes
 export async function POST(req: NextRequest) {
   const secret = req.headers.get('x-blog-secret')
-  if (secret !== process.env.BLOG_SECRET) {
+  if (!process.env.BLOG_SECRET || secret !== process.env.BLOG_SECRET) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 
@@ -13,6 +13,8 @@ export async function POST(req: NextRequest) {
 
   const apiKey = process.env.ANTHROPIC_API_KEY
   if (!apiKey) return NextResponse.json({ error: 'ANTHROPIC_API_KEY not set' }, { status: 500 })
+
+  if (!supabase) return NextResponse.json({ error: 'Supabase not configured' }, { status: 500 })
 
   // Call Claude to generate the post
   const res = await fetch('https://api.anthropic.com/v1/messages', {
@@ -23,7 +25,7 @@ export async function POST(req: NextRequest) {
       max_tokens: 4096,
       messages: [{
         role: 'user',
-        content: `Eres el equipo técnico de CReality Software (una consultora de software e infraestructura cloud en Bogotá). Escribe un artículo de blog técnico en español sobre: "${topic}".${context ? `\n\nContexto adicional: ${context}` : ''}
+        content: `Eres el equipo técnico de CReality Software (un taller de software a la medida para negocios pequeños en Facatativá, Colombia). Escribe un artículo de blog técnico en español sobre: "${topic}".${context ? `\n\nContexto adicional: ${context}` : ''}
 
 Formato de respuesta (JSON estricto, sin markdown wrapper):
 {

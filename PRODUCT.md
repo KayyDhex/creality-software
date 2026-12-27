@@ -8,51 +8,42 @@ web
 
 ## Users
 
-Empresas y fundadores en Colombia (y con proyección global) que necesitan un equipo técnico externo para construir o escalar su producto digital o infraestructura cloud. El perfil exacto está siendo validado — puede ser startups en etapa temprana que carecen de equipo técnico propio, o empresas medianas que buscan modernizar sistemas sin contratar in-house.
+Dueños de negocios pequeños y medianos en Colombia que llevan su operación en Excel, papel y WhatsApp: restaurantes, academias, tiendas, consultorios y salones. También personas con una idea propia. No son técnicos y casi siempre llegan desde el celular.
 
 ## Product Purpose
 
-CReality Software es una consultora y compañía de ingeniería digital de primer nivel en Bogotá (con proyección global) especializada en **desarrollo de software a medida**, **arquitectura de software y sistemas de alta escala**, e **infraestructura cloud y DevOps**, ofreciendo **soluciones a medida con todo integrado**. La página tiene por objetivo generar conversaciones y cerrar proyectos corporativos y de alto impacto técnico.
+CReality Software hace software pequeño a la medida, rápido y a un precio que un negocio pequeño puede pagar. La página busca que el visitante arme su app y escriba por WhatsApp.
 
 ## Positioning
 
-Soluciones de software a medida con todo integrado: Desarrollo, Infraestructura y Arquitectura bajo un mismo equipo senior. Inspirados en los más altos estándares globales (como Globant y Pragma), eliminamos los silos tradicionales entre desarrollo y operaciones para entregar plataformas escalables, código limpio 100% propietario y arquitecturas cloud resilientes sin intermediarios burocráticos.
-
-## Operating Context
-
-Visitantes llegan vía referidos, LinkedIn o búsqueda orgánica. Evalúan si CReality es el partner tecnológico estratégico para diseñar, construir y operar su software antes de agendar una llamada. El CTA principal es "Hablemos" / "Iniciar Proyecto".
+Lo que ya no cabe en un Excel y no encaja en una app hecha. Si una app ya hecha resuelve el problema por menos, lo decimos.
 
 ## Capabilities and Constraints
 
-- Capacidades Core:
-  - **Desarrollo de Software a Medida:** Web apps empresariales, aplicaciones móviles nativas y multiplataforma (iOS/Android), plataformas SaaS, APIs transaccionales de alta velocidad y backoffices a medida.
-  - **Arquitectura de Software y Soluciones:** Microservicios, arquitecturas orientadas a eventos (Event-Driven), resiliencia, alta concurrencia, diseño de datos e integración de sistemas.
-  - **Infraestructura Cloud, DevOps & SRE:** Multi-cloud (AWS, GCP, Azure), Infraestructura como Código (Terraform), pipelines CI/CD automatizados, observabilidad 24/7 y optimización de costos (FinOps).
-  - **Soluciones Integradas & Modernización:** Proyectos llave en mano donde arquitectura, código y nube están perfectamente coordinados, así como migración de sistemas legacy a cloud-native.
-- Proyectos reales publicados: Dreamsport (plataforma web + backoffice, Colombia → Europa) y Tracktech (app iOS logística/GPS con telemetría cloud).
-- Blog técnico con MDX y Supabase.
-- Stack: Next.js 16 App Router, Tailwind v4, Framer Motion, TypeScript.
+- Piezas que se combinan: inscripciones, pagos, citas, pedidos, inventario y recordatorios.
+- Precios, plazos y mensualidad: `lib/cotizador.ts` es la única fuente. Son un «desde»; el precio cerrado se da al ver el caso.
+- La mensualidad cubre servidor, copias de seguridad y arreglos. No cubre cambios nuevos, la comisión de la pasarela ni la factura electrónica.
+- Promesa confirmada: una primera versión para probar el mismo día.
+- Contacto: WhatsApp +57 313 801 4146. No hay correo propio todavía; `creality.co` es de otra empresa.
+- Stack: Next.js App Router, TypeScript, CSS Modules, Supabase para el blog.
 - Dominio: crealitysoft.com.
 
 ## Brand Commitments
 
-- **Logo:** los SVGs en `/public/logos/` son definitivos.
-- **Nombre:** CReality Software (la C y la R en mayúscula son intencionadas).
-- **Paleta:** azul marino oscuro `#001d4a` como base, acento turquesa `var(--cr-accent)` — implícitamente confirmados por el logo y la implementación existente.
-- **Tipografía:** Syne (700/800) en títulos, Inter (400/500/600) en cuerpo — en uso activo.
-- Voz: directa, técnica pero sin jerga innecesaria, en español (Colombia).
+- **Logo:** los SVG de `/public/logos/` son definitivos.
+- **Nombre:** CReality Software, con C y R en mayúscula.
+- **Paleta:** azul marino `#001d4a`, ámbar `#ffb71b`, celeste `#dceefa` y blanco. El cielo de la historia es lo único que cambia de color.
+- **Tipografía:** Archivo en todo el sitio. Condensada en el reloj, firme en los títulos, normal en el texto.
+- **Lugar:** Facatativá, Colombia. Las rocas del paisaje son las Piedras del Tunjo.
+- **Voz:** frases cortas, de tú, sin jerga técnica.
 
 ## Evidence on Hand
 
-- Dos casos de proyecto reales con mockups: Dreamsport y Tracktech (imágenes en `/public/projects/`).
-- Logo en SVG (blanco y versión corta) en `/public/logos/`.
-- OG image generada en `/public/og-image.png`.
-- Secciones implementadas: Hero, Problem, Services, Differentiators, Process, Projects, Blog preview, Contact, Footer.
+- Dream Sports: plataforma de inscripciones y deportistas que reemplazó hojas de cálculo. Imágenes en `/public/projects/`.
+- Tracktech: app iOS de logística, hoy fuera de la página de inicio.
 
 ## Product Principles
 
-1. **Equipo real, trato directo.** El cliente habla con quien construye, no con un intermediario.
-2. **Dev y Cloud son inseparables.** La infraestructura es parte del producto, no un afterthought.
-3. **Resultados sobre proceso.** Entregamos cosas que funcionan, no reportes de avance.
-4. **Colombia con estándares globales.** Talento local al nivel de cualquier equipo del mundo.
-5. **Honestidad técnica.** No prometemos lo que no podemos cumplir.
+1. **Mostrar antes que explicar.** La historia y el armador hacen el trabajo que harían tres párrafos.
+2. **Precio a la vista.** Nadie debería escribir solo para saber si le alcanza.
+3. **Honestidad.** No prometemos lo que no podemos cumplir ni vendemos lo que no hace falta.

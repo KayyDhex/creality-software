@@ -1,101 +1,73 @@
-import type { Metadata } from 'next'
-import { Syne, Inter } from 'next/font/google'
+import type { Metadata, Viewport } from 'next'
+import { Archivo } from 'next/font/google'
 import './globals.css'
-import CustomCursor from '@/components/layout/CustomCursor'
-import ScrollProgress from '@/components/layout/ScrollProgress'
 
-const syne = Syne({ subsets: ['latin'], weight: ['700', '800'], variable: '--font-syne', display: 'swap' })
-const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-inter', display: 'swap' })
+const archivo = Archivo({ subsets: ['latin'], axes: ['wdth'], variable: '--font-archivo', display: 'swap' })
 
 const BASE_URL = 'https://www.crealitysoft.com'
+const TITULO = 'Apps a la medida para negocios pequeños | CReality Software'
+const DESCRIPCION =
+  'Hacemos apps a la medida para restaurantes, academias, tiendas y consultorios que ya no caben en un Excel. Arma la tuya y mira desde cuánto cuesta.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
-  title: {
-    default: 'CReality Software — Desarrollo de Software a Medida, Arquitectura & Cloud',
-    template: '%s — CReality Software',
-  },
-  description: 'Soluciones de software a medida con todo integrado. Expertos en desarrollo de software, arquitectura de sistemas de alta escala e infraestructura cloud (AWS, GCP, Azure) para empresas en Colombia y el mundo.',
-  keywords: [
-    'desarrollo de software a medida',
-    'soluciones de software integradas',
-    'arquitectura de software',
-    'infraestructura cloud Colombia',
-    'desarrollo de software Colombia',
-    'DevOps y SRE',
-    'AWS Colombia',
-    'Google Cloud',
-    'Azure',
-    'aplicaciones web y móviles',
-    'crealitysoft',
-    'CReality Software',
-  ],
+  title: { default: TITULO, template: '%s | CReality Software' },
+  description: DESCRIPCION,
   authors: [{ name: 'CReality Software', url: BASE_URL }],
-  creator: 'CReality Software',
-  publisher: 'CReality Software',
-  alternates: { canonical: BASE_URL },
   openGraph: {
     type: 'website',
     locale: 'es_CO',
-    url: BASE_URL,
     siteName: 'CReality Software',
-    title: 'CReality Software — Soluciones de software a medida con todo integrado',
-    description: 'Expertos en desarrollo de software a medida, arquitectura de sistemas resilientes e infraestructura cloud bajo un solo equipo senior.',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'CReality Software' }],
+    title: 'Tu app empieza esta misma tarde',
+    description: DESCRIPCION,
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Tu app empieza esta misma tarde. CReality Software' }],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'CReality Software — Desarrollo, Infraestructura y Arquitectura',
-    description: 'Soluciones de software a medida con todo integrado para empresas que necesitan escalar sin fricción.',
-    images: ['/og-image.png'],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
-  },
+  twitter: { card: 'summary_large_image' },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } },
 }
+
+export const viewport: Viewport = { themeColor: '#63b2e2' }
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: 'CReality Software',
-  url: 'https://www.crealitysoft.com',
-  logo: 'https://www.crealitysoft.com/logos/Logo%20corto%20default.png',
-  description: 'Soluciones de software a medida con todo integrado: desarrollo, arquitectura e infraestructura cloud.',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Bogotá',
-    addressCountry: 'CO',
-  },
-  sameAs: [
-    'https://www.instagram.com/creality.sof/',
-    'https://www.linkedin.com/company/creality-software/',
-  ],
-  knowsAbout: [
-    'Desarrollo de software a medida',
-    'Arquitectura de software y sistemas',
-    'Infraestructura cloud y DevOps',
-    'AWS',
-    'Google Cloud Platform',
-    'Microsoft Azure',
-    'Microservicios y arquitecturas orientadas a eventos',
-    'Aplicaciones web y móviles',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': `${BASE_URL}/#negocio`,
+      name: 'CReality Software',
+      alternateName: 'CRealitySoft',
+      url: BASE_URL,
+      logo: `${BASE_URL}/apple-icon.png`,
+      image: `${BASE_URL}/og-image.png`,
+      description: DESCRIPCION,
+      telephone: '+57 313 8014146',
+      priceRange: 'Desde $900.000 COP',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Facatativá',
+        addressRegion: 'Cundinamarca',
+        addressCountry: 'CO',
+      },
+      areaServed: { '@type': 'Country', name: 'Colombia' },
+      knowsAbout: ['Desarrollo de software a la medida', 'Apps para restaurantes', 'Apps para pequeñas empresas'],
+      sameAs: ['https://www.instagram.com/creality.sof/', 'https://www.linkedin.com/company/creality-software/'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${BASE_URL}/#sitio`,
+      name: 'CReality Software',
+      url: BASE_URL,
+      inLanguage: 'es-CO',
+      publisher: { '@id': `${BASE_URL}/#negocio` },
+    },
   ],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${syne.variable} ${inter.variable}`}>
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-      </head>
+    <html lang="es-CO" className={archivo.variable} data-scroll-behavior="smooth">
       <body>
-        <CustomCursor />
-        <ScrollProgress />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
       </body>
     </html>

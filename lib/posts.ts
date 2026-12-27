@@ -15,6 +15,7 @@ export type Post = {
 }
 
 export async function getAllPosts(): Promise<Post[]> {
+  if (!supabase) return []
   const { data, error } = await supabase
     .from('posts')
     .select('id, slug, title, excerpt, cover_image, author, tags, reading_time, published_at, created_at')
@@ -25,6 +26,7 @@ export async function getAllPosts(): Promise<Post[]> {
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
+  if (!supabase) return null
   const { data, error } = await supabase
     .from('posts')
     .select('*')
@@ -36,6 +38,7 @@ export async function getPostBySlug(slug: string): Promise<Post | null> {
 }
 
 export async function getPostsByTag(tag: string): Promise<Post[]> {
+  if (!supabase) return []
   const { data, error } = await supabase
     .from('posts')
     .select('id, slug, title, excerpt, cover_image, author, tags, reading_time, published_at')

@@ -18,7 +18,7 @@ export default function PostCard({ post }: { post: Post }) {
           {post.tags.slice(0, 2).map(t => <TagBadge key={t} tag={t} />)}
         </div>
         <div>
-          <h2 style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: 20, color: '#fff', lineHeight: 1.3, marginBottom: 8 }}>
+          <h2 style={{ fontFamily: 'var(--font-archivo), sans-serif', fontWeight: 700, fontSize: 20, color: '#fff', lineHeight: 1.3, marginBottom: 8 }}>
             {post.title}
           </h2>
           {post.excerpt && (

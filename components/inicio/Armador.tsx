@@ -1,0 +1,153 @@
+'use client'
+import { useRef, useState } from 'react'
+import {
+  DOLORES, NEGOCIOS, PIEZAS, WHATSAPP_VISIBLE, cotizar, enlaceWhatsApp, mensaje, pesos, type Pieza,
+} from '@/lib/cotizador'
+import AppDePrueba from './AppDePrueba'
+import s from './inicio.module.css'
+
+const ICONOS: Record<Pieza, string> = {
+  ins: 'M5 6h12M5 12h12M5 18h7M21 15v8M17 19h8',
+  pag: 'M3 7h24v16H3zM3 12h24M8 18h5',
+  cit: 'M4 6h22v20H4zM4 12h22M10 3v5M20 3v5',
+  ped: 'M4 9l11-6 11 6v12l-11 6-11-6zM4 9l11 6 11-6M15 15v12',
+  inv: 'M4 4h9v9H4zM17 4h9v9h-9zM4 17h9v9H4zM17 17h9v9h-9z',
+  rec: 'M15 4a8 8 0 0 0-8 8v6l-3 4h22l-3-4v-6a8 8 0 0 0-8-8zM12 26h6',
+}
+
+function nota(piezas: Pieza[]): string {
+  if (!piezas.length) return 'Toca una pieza para ver cuánto cuesta.'
+  if (!cotizar(piezas))
+    return 'Si solo necesitas recordatorios, no nos contrates: una app de agenda ya hecha te sale mucho más barata. Nosotros los sumamos cuando ya hay algo más que resolver.'
+  return [
+    'El precio incluye tus datos ya cargados y una videollamada para enseñarle a tu equipo.',
+    'El mes cubre servidor, copias de seguridad y arreglos.',
+    piezas.includes('pag') && 'La pasarela te cobra aparte su comisión por cada pago.',
+    'Te damos el precio cerrado antes de empezar.',
+  ].filter(Boolean).join(' ')
+}
+
+/** La pieza vuela desde su botón hasta el celular. */
+function volar(boton: HTMLElement, destino: HTMLElement) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const a = boton.getBoundingClientRect()
+  const b = destino.getBoundingClientRect()
+  const ficha = document.createElement('div')
+  ficha.className = s.fly
+  ficha.textContent = boton.textContent
+  Object.assign(ficha.style, { left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px` })
+  boton.closest(`.${s.sitio}`)!.append(ficha)
+  const x = b.left + b.width / 2 - a.left - a.width / 2
+  const y = b.top + b.height / 2 - a.top - a.height / 2
+  ficha.animate(
+    [
+      { transform: 'none' },
+      { transform: `translate(${x / 2}px,${y / 2 - 90}px) rotate(8deg)` },
+      { transform: `translate(${x}px,${y}px) scale(.8)`, opacity: 0 },
+    ],
+    { duration: 460, easing: 'ease-in-out' },
+  ).onfinish = () => ficha.remove()
+}
+
+export default function Armador({ children }: { children: React.ReactNode }) {
+  const [negocio, setNegocio] = useState('un restaurante')
+  const [dolor, setDolor] = useState('cobrar a mano')
+  const [piezas, setPiezas] = useState<Pieza[]>(NEGOCIOS['un restaurante'].piezas)
+  const [nueva, setNueva] = useState<Pieza | null>(null)
+  const telefono = useRef<HTMLDivElement>(null)
+
+  const cotizacion = cotizar(piezas)
+  const texto = mensaje(negocio, dolor, piezas)
+
+  const elegirNegocio = (valor: string) => {
+    const propias = NEGOCIOS[valor].piezas
+    setNegocio(valor)
+    setPiezas(propias)
+    setNueva(null)
+    if (!propias.includes(DOLORES[dolor]))
+      setDolor(Object.keys(DOLORES).find(d => DOLORES[d] === propias[0])!)
+  }
+  const elegirDolor = (valor: string) => {
+    const pieza = DOLORES[valor]
+    setDolor(valor)
+    if (!piezas.includes(pieza)) {
+      setPiezas([...piezas, pieza])
+      setNueva(pieza)
+    }
+  }
+  const alternar = (pieza: Pieza, boton: HTMLElement) => {
+    if (piezas.includes(pieza)) {
+      setPiezas(piezas.filter(p => p !== pieza))
+      setNueva(null)
+    } else {
+      volar(boton, telefono.current!)
+      setPiezas([...piezas, pieza])
+      setNueva(pieza)
+    }
+  }
+
+  return (
+    <>
+      <section id="arma" className={s.arma} data-fondo="oscuro" data-sin-boton="">
+        <div className={s.rej}>
+          <div>
+            <h2 className={s.frase}>
+              Ahora la tuya. Tengo{' '}
+              <select aria-label="Tipo de negocio" value={negocio} onChange={e => elegirNegocio(e.target.value)}>
+                {Object.keys(NEGOCIOS).map(n => <option key={n}>{n}</option>)}
+              </select>{' '}
+              y quiero dejar de{' '}
+              <select aria-label="Lo que quieres dejar de hacer" value={dolor} onChange={e => elegirDolor(e.target.value)}>
+                {Object.keys(DOLORES).map(d => <option key={d}>{d}</option>)}
+              </select>
+            </h2>
+
+            <div className={s.pzs} role="group" aria-label="Piezas de tu app">
+              {(Object.keys(PIEZAS) as Pieza[]).map(p => (
+                <button key={p} type="button" aria-pressed={piezas.includes(p)} onClick={e => alternar(p, e.currentTarget)}>
+                  <svg viewBox="0 0 30 30" aria-hidden="true"><path d={ICONOS[p]} /></svg>
+                  {PIEZAS[p]}
+                </button>
+              ))}
+            </div>
+
+            <div className={s.pre} aria-live="polite">
+              {cotizacion && (
+                <>
+                  <div><span>Desde, una sola vez</span><b>{pesos(cotizacion.desde)}</b></div>
+                  <div><span>Al mes</span><b>{pesos(cotizacion.mensual)}</b></div>
+                  <div><span>Lista en</span><b>{cotizacion.semanas} {cotizacion.semanas > 1 ? 'semanas' : 'semana'}</b></div>
+                </>
+              )}
+              <p>{nota(piezas)}</p>
+            </div>
+          </div>
+
+          <div ref={telefono} className={s.tel}>
+            <div className={s.pan}>
+              <AppDePrueba negocio={negocio} piezas={piezas} nueva={nueva} />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {children}
+
+      <section className={s.fin} data-fondo="claro" data-sin-boton="">
+        <div className={s.dos}>
+          <div>
+            <h2>Mañana a esta hora puedes estar probándola</h2>
+            <p>Este es el mensaje que nos llega, con la app que acabas de armar. Agrega una foto de tu Excel y listo.</p>
+          </div>
+          <div>
+            <p className={s.msj}>{texto}</p>
+            <a className={`${s.cta} ${s.enviar}`} href={enlaceWhatsApp(texto)} target="_blank" rel="noopener noreferrer">
+              Enviar por WhatsApp
+            </a>
+            <p className={s.aviso}>También puedes escribirnos al {WHATSAPP_VISIBLE}.</p>
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}
