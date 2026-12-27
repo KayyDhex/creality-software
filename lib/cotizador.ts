@@ -79,6 +79,9 @@ export function enLista(nombres: string[]): string {
 /** Para quien escribe sin haber armado nada: sirve para cualquier negocio. */
 export const MENSAJE_GENERAL = 'Hola, vi su página y quiero una app para mi negocio. ¿Me ayudan?'
 
+/** Para proyectos que no caben en el armador; distinto del general para reconocerlos al recibirlos. */
+export const MENSAJE_GRANDE = 'Hola, vi su página y tengo algo más grande en mente. ¿Revisamos mi caso?'
+
 /** El agente es opcional y no tiene precio publicado: el mensaje solo avisa que le interesa. */
 export function mensaje(negocio: string, dolor: string, piezas: Pieza[], conAgente = false): string {
   const saludo = `Hola, tengo ${negocio} y quiero dejar de ${dolor}.`

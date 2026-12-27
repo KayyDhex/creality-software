@@ -120,6 +120,11 @@
 .dos p a{color:inherit;font-weight:700;text-underline-offset:3px}
 .dos img{display:block;max-width:100%;width:auto;height:auto;max-height:470px;margin:auto}
 .fin{background:var(--am)}
+/* mismo color con el que empieza el pie: la noche sigue de largo */
+.grande{background:#00112f;color:#fff}
+.grande .dos{padding-bottom:clamp(24px,3vw,48px)}
+.grande p{color:#dbe6f3}
+.grande .cta{justify-self:start}
 .dos .msj{margin:0;max-width:none}
 .enviar{margin-top:22px;background:var(--az);color:#fff}
 .msj{background:var(--az);color:#fff;border-radius:24px 24px 6px 24px;padding:28px;font-size:21px;line-height:1.42;font-weight:500}
