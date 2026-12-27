@@ -15,9 +15,9 @@ export default function PostHeader({ post }: { post: Post }) {
         {post.title}
       </h1>
       {post.excerpt && (
-        <p style={{ fontSize: 18, color: 'rgba(255,255,255,0.55)', lineHeight: 1.65, marginBottom: 24 }}>{post.excerpt}</p>
+        <p style={{ fontSize: 18, color: 'rgba(255,255,255,0.85)', lineHeight: 1.65, marginBottom: 24 }}>{post.excerpt}</p>
       )}
-      <div className="flex items-center gap-4 text-sm" style={{ color: 'rgba(255,255,255,0.35)' }}>
+      <div className="flex items-center gap-4 text-sm" style={{ color: 'rgba(255,255,255,0.7)' }}>
         <span>{post.author}</span>
         <span>·</span>
         {post.published_at && <span>{fmt(post.published_at)}</span>}

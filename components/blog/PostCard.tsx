@@ -22,17 +22,17 @@ export default function PostCard({ post }: { post: Post }) {
             {post.title}
           </h2>
           {post.excerpt && (
-            <p className="line-clamp-2" style={{ fontSize: 14, color: 'rgba(255,255,255,0.55)', lineHeight: 1.65 }}>
+            <p className="line-clamp-2" style={{ fontSize: 14, color: 'rgba(255,255,255,0.8)', lineHeight: 1.65 }}>
               {post.excerpt}
             </p>
           )}
         </div>
         <div className="flex items-center justify-between mt-auto pt-2" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-          <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.3)' }}>
+          <span style={{ fontSize: 12, color: 'rgba(255,255,255,0.7)' }}>
             {post.published_at ? fmt(post.published_at) : ''}
             {post.reading_time ? ` · ${post.reading_time} min` : ''}
           </span>
-          <span className="text-sm font-semibold transition-transform group-hover:translate-x-1" style={{ color: '#4584ab' }}>
+          <span className="text-sm font-semibold transition-transform group-hover:translate-x-1" style={{ color: '#8cc8ee' }}>
             Leer →
           </span>
         </div>
