@@ -54,9 +54,11 @@ El artículo debe: tener entre 600-1200 palabras, usar h2/h3 para estructura, in
     post = JSON.parse(match[0])
   }
 
+  // Solo los campos esperados: el modelo no debe poder escribir otras columnas.
+  const { title, slug, excerpt, content, tags, reading_time } = post
   const { data: inserted, error } = await supabase
     .from('posts')
-    .insert([{ ...post, published: false }])
+    .insert([{ title, slug, excerpt, content, tags, reading_time, published: false }])
     .select('slug, title')
     .single()
 
