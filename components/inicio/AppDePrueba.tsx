@@ -51,7 +51,7 @@ export default function AppDePrueba({ negocio, piezas, nueva }: { negocio: strin
     ),
     inv: (
       <>
-        <p>{restaurante ? 'Limonadas' : 'Camisetas'} <span>{existencias}</span></p>
+        <p>{restaurante ? 'Limonadas' : negocio === 'una tienda' ? 'Camisetas' : 'Productos'} <span>{existencias}</span></p>
         <Botones nombres={['Quitar', 'Agregar']} alTocar={i => setExistencias(n => Math.max(0, n + (i ? 1 : -1)))} />
       </>
     ),

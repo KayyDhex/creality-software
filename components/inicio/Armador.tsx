@@ -1,7 +1,7 @@
 'use client'
 import { useRef, useState } from 'react'
 import {
-  DOLORES, NEGOCIOS, PIEZAS, WHATSAPP_VISIBLE, cotizar, enlaceWhatsApp, mensaje, pesos, type Pieza,
+  DOLORES, MENSAJE_GENERAL, NEGOCIOS, OTRO_NEGOCIO, PIEZAS, TODO_A_MANO, WHATSAPP_VISIBLE, cotizar, enlaceWhatsApp, mensaje, pesos, type Pieza,
 } from '@/lib/cotizador'
 import AppDePrueba from './AppDePrueba'
 import s from './inicio.module.css'
@@ -51,31 +51,41 @@ function volar(boton: HTMLElement, destino: HTMLElement) {
 
 export default function Armador({ children }: { children: React.ReactNode }) {
   const [negocio, setNegocio] = useState('un restaurante')
+  const [propio, setPropio] = useState('')
+  const [tocado, setTocado] = useState(false)
   const [dolor, setDolor] = useState('cobrar a mano')
   const [piezas, setPiezas] = useState<Pieza[]>(NEGOCIOS['un restaurante'].piezas)
   const [nueva, setNueva] = useState<Pieza | null>(null)
   const telefono = useRef<HTMLDivElement>(null)
 
   const cotizacion = cotizar(piezas)
-  const texto = mensaje(negocio, dolor, piezas)
+  const otro = negocio === OTRO_NEGOCIO
+  const nombre = otro ? propio.trim() || 'un negocio' : negocio
+  // El restaurante es solo el ejemplo inicial: nadie lo envía si no lo eligió.
+  const texto = tocado ? mensaje(nombre, dolor, piezas) : MENSAJE_GENERAL
 
   const elegirNegocio = (valor: string) => {
     const propias = NEGOCIOS[valor].piezas
+    setTocado(true)
     setNegocio(valor)
     setPiezas(propias)
     setNueva(null)
-    if (!propias.includes(DOLORES[dolor]))
+    const pieza = DOLORES[dolor]
+    if (valor === OTRO_NEGOCIO) setDolor(TODO_A_MANO)
+    else if (!pieza || !propias.includes(pieza))
       setDolor(Object.keys(DOLORES).find(d => DOLORES[d] === propias[0])!)
   }
   const elegirDolor = (valor: string) => {
     const pieza = DOLORES[valor]
+    setTocado(true)
     setDolor(valor)
-    if (!piezas.includes(pieza)) {
+    if (pieza && !piezas.includes(pieza)) {
       setPiezas([...piezas, pieza])
       setNueva(pieza)
     }
   }
   const alternar = (pieza: Pieza, boton: HTMLElement) => {
+    setTocado(true)
     if (piezas.includes(pieza)) {
       setPiezas(piezas.filter(p => p !== pieza))
       setNueva(null)
@@ -96,11 +106,24 @@ export default function Armador({ children }: { children: React.ReactNode }) {
               <select aria-label="Tipo de negocio" value={negocio} onChange={e => elegirNegocio(e.target.value)}>
                 {Object.keys(NEGOCIOS).map(n => <option key={n}>{n}</option>)}
               </select>{' '}
+              {otro && (
+                <>
+                  <input
+                    aria-label="Escribe tu negocio"
+                    placeholder="una ferretería"
+                    maxLength={40}
+                    autoFocus
+                    value={propio}
+                    onChange={e => setPropio(e.target.value)}
+                  />{' '}
+                </>
+              )}
               y quiero dejar de{' '}
               <select aria-label="Lo que quieres dejar de hacer" value={dolor} onChange={e => elegirDolor(e.target.value)}>
                 {Object.keys(DOLORES).map(d => <option key={d}>{d}</option>)}
               </select>
             </h2>
+            <p className={s.pista}>Toca lo subrayado para cambiarlo. Si tu negocio no está, elige «otro negocio» y escríbelo.</p>
 
             <div className={s.pzs} role="group" aria-label="Piezas de tu app">
               {(Object.keys(PIEZAS) as Pieza[]).map(p => (
@@ -137,14 +160,20 @@ export default function Armador({ children }: { children: React.ReactNode }) {
         <div className={s.dos}>
           <div>
             <h2>Mañana a esta hora puedes estar probándola</h2>
-            <p>Este es el mensaje que nos llega, con la app que acabas de armar. Agrega una foto de tu Excel y listo.</p>
+            <p>
+              {tocado ? (
+                'Este es el mensaje que nos llega, con la app que acabas de armar. Agrega una foto de tu Excel y listo.'
+              ) : (
+                <>Escríbenos sin importar qué negocio tengas. Si primero <a href="#arma">armas tu app</a>, el mensaje se escribe solo con lo que elijas.</>
+              )}
+            </p>
           </div>
           <div>
             <p className={s.msj}>{texto}</p>
             <a className={`${s.cta} ${s.enviar}`} href={enlaceWhatsApp(texto)} target="_blank" rel="noopener noreferrer">
               Enviar por WhatsApp
             </a>
-            <p className={s.aviso}>También puedes escribirnos al {WHATSAPP_VISIBLE}.</p>
+            <p className={s.aviso}>También puedes escribirnos al <span>{WHATSAPP_VISIBLE}</span>.</p>
           </div>
         </div>
       </section>

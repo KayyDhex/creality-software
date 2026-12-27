@@ -39,7 +39,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           <MDXContent content={post.content ?? ''} />
         </article>
       </main>
-      <Pie oscuro />
+      <Pie />
     </div>
   )
 }

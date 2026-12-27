@@ -89,6 +89,7 @@ export default function Historia() {
       const p = quieto.matches ? i / ULTIMO : avance
       const estilo = escena.current!.style
       coloresDelCielo(p).forEach((color, c) => estilo.setProperty(`--c${c}`, color))
+      seccion.current!.style.backgroundColor = estilo.getPropertyValue('--c0')
       const oscuro = p > ATARDECER
       estilo.setProperty('--txt', oscuro ? '#fff' : '#001d4a')
       sol.current!.setAttribute('cy', String(mezclar(170, 730, Math.pow(p / 0.86, 1.5))))
@@ -116,6 +117,7 @@ export default function Historia() {
       else actual = mezclar(actual, meta, 0.14)
       pintar(actual)
       if (actual !== meta) pedir()
+      else dispatchEvent(new Event('cambio-de-fondo'))
     }
     const pedir = () => {
       if (!cuadro) cuadro = requestAnimationFrame(avanzar)
@@ -137,7 +139,7 @@ export default function Historia() {
   const pagada = capitulo === ULTIMO
 
   return (
-    <section ref={seccion} className={s.hist} data-fondo="claro">
+    <section ref={seccion} className={s.hist} data-fondo="claro" data-fija="">
       <div
         ref={escena}
         className={s.esc}
