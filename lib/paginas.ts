@@ -221,7 +221,7 @@ export const PAGINAS: Pagina[] = [
     ],
     preguntas: [
       ['¿Cuánto cuesta un software a la medida?', 'Depende de las piezas que necesites. En la página de precios hay ejemplos en pesos, con el pago único y la mensualidad por separado.'],
-      ['¿Hacen páginas web?', 'Nuestro trabajo son las apps que ordenan un negocio por dentro: pedidos, pagos, citas, inventario e inscripciones.'],
+      ['¿Hacen páginas web?', 'Sí. Hacemos desarrollo web y también apps móviles, además de las apps que ordenan un negocio por dentro: pedidos, pagos, citas, inventario e inscripciones.'],
       ['¿Tengo que saber de tecnología?', 'No. Tú nos explicas cómo trabajas hoy y nosotros lo convertimos en algo fácil de usar desde el celular.'],
       ['¿Son la marca de impresoras 3D?', 'No. Creality fabrica impresoras 3D. Nosotros somos CReality Software y hacemos apps a la medida en Colombia.'],
     ],
