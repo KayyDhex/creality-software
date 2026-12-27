@@ -46,8 +46,11 @@ const PRECIO: Record<Pieza, number> = {
 }
 export const MENSUALIDAD = 79_900
 
-/** Lo que suma el agente a la app. El mes cubre su servidor, la IA, nuestra gestión y un uso de unas `preguntas` al día. */
-export const AGENTE = { instalacion: 1_200_000, mensual: 349_900, semanas: 1, preguntas: 30 }
+/**
+ * Lo que suma el agente a la app, con la gestión incluida. Los negocios comparten servidor, cada uno en su
+ * espacio separado: no prometer un servidor propio. Los topes de `preguntas` y ajustes sostienen el precio.
+ */
+export const AGENTE = { instalacion: 600_000, mensual: 129_900, semanas: 1, preguntas: 15 }
 
 const WHATSAPP = '573138014146'
 export const WHATSAPP_VISIBLE = '+57 313 801 4146'

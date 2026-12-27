@@ -23,7 +23,7 @@ function nota(piezas: Pieza[], conAgente: boolean): string {
     'El precio incluye tus datos ya cargados y una videollamada para enseñarle a tu equipo.',
     'El mes cubre servidor, copias de seguridad y arreglos.',
     piezas.includes('pag') && 'La pasarela te cobra aparte su comisión por cada pago.',
-    conAgente && `El agente lo instalamos, actualizamos y manejamos nosotros. Su mes cubre servidor propio, IA y unas ${AGENTE.preguntas} preguntas al día.`,
+    conAgente && `El agente lo instalamos, actualizamos y manejamos nosotros. Su mes incluye esa gestión, unas ${AGENTE.preguntas} preguntas al día y hasta una hora de ajustes.`,
     'Te damos el precio cerrado antes de empezar.',
   ].filter(Boolean).join(' ')
 }
