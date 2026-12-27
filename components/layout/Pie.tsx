@@ -40,7 +40,7 @@ export default function Pie() {
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element -- un SVG no gana nada con next/image */}
           <img src="/logos/Logo blanco.svg" alt="CReality Software" width={203} height={64} />
-          <p>Software pequeño, hecho en Facatativá para negocios de toda Colombia.</p>
+          <p>Software a la medida, hecho en Facatativá para negocios de toda Colombia.</p>
         </div>
         <ul>
           {REDES.map(r => (

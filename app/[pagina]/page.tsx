@@ -159,7 +159,7 @@ export default async function PaginaDeBusqueda({ params }: Props) {
           <div className={`${inicio.dos} ${s.cierre}`}>
             <div>
               <h2>Cuéntanos cómo lo haces hoy</h2>
-              <p>Mándanos una foto de tu Excel o de tu cuaderno y te decimos si vale la pena hacerle una app.</p>
+              <p>Mándanos una foto de tu Excel o de tu cuaderno y te decimos si vale la pena hacerle una app. Somos de Facatativá y trabajamos con negocios de toda Colombia.</p>
             </div>
             <div>
               <a className={`${inicio.cta} ${inicio.enviar}`} href={enlaceWhatsApp(p.mensaje)} target="_blank" rel="noopener noreferrer">Escribir por WhatsApp</a>

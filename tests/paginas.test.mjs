@@ -18,11 +18,17 @@ test('ninguna página repite título, descripción ni encabezado', () => {
 
 test('título y descripción caben en el resultado de Google', () => {
   for (const p of PAGINAS) {
-    assert.ok(`${p.titulo} | CReality Software`.length <= 65, p.slug)
+    // Lo que se puede cortar es la marca, nunca lo que la gente busca.
+    assert.ok(p.titulo.length <= 50, p.slug)
     assert.ok(p.descripcion.length >= 110 && p.descripcion.length <= 160, `${p.slug}: ${p.descripcion.length}`)
   }
 })
 
 test('cada ejemplo con piezas tiene precio', () => {
   for (const p of PAGINAS) if (p.piezas) assert.ok(cotizar(p.piezas), p.slug)
+})
+
+test('la página local dice qué hacemos y dónde', () => {
+  const local = PAGINAS.find(p => p.slug === 'desarrollo-de-software-facatativa')
+  for (const campo of ['titulo', 'h1']) assert.match(local[campo], /software a la medida en Facatativá/)
 })

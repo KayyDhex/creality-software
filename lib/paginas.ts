@@ -184,11 +184,11 @@ export const PAGINAS: Pagina[] = [
   },
   {
     slug: 'desarrollo-de-software-facatativa',
-    enlace: 'Desarrollo de software en Facatativá',
-    titulo: 'Desarrollo de software en Facatativá',
+    enlace: 'Desarrollo a la medida en Facatativá',
+    titulo: 'Desarrollo de software a la medida en Facatativá',
     descripcion:
-      'Hacemos software y apps a la medida en Facatativá para negocios de la Sabana de Occidente y de toda Colombia. Precios a la vista desde el primer día.',
-    h1: 'Desarrollo de software en Facatativá, para negocios pequeños',
+      'Desarrollo de software y apps a la medida en Facatativá, para negocios de la Sabana de Occidente. Precios a la vista y una primera versión el mismo día.',
+    h1: 'Desarrollo de software a la medida en Facatativá',
     intro:
       'Somos de Facatativá y hacemos apps a la medida para negocios que hoy se manejan con Excel, papel y WhatsApp.',
     secciones: [
@@ -201,12 +201,26 @@ export const PAGINAS: Pagina[] = [
         ],
       },
       {
+        titulo: 'Qué es el desarrollo a la medida',
+        texto:
+          'Es hacer el programa a partir de cómo trabaja tu negocio, y no al revés. Un programa ya hecho trae funciones para todos y te pide acomodarte. Uno a la medida trae solo lo que usas, con tus nombres, tus precios y tus reglas.',
+      },
+      {
+        titulo: 'Qué software hacemos',
+        puntos: [
+          ['Pedidos y pagos', 'Para restaurantes y tiendas que hoy anotan en papel o copian mensajes de WhatsApp.'],
+          ['Citas e inscripciones', 'Para consultorios, salones y academias que manejan cupos, horarios y pagos mensuales.'],
+          ['Inventario', 'Para negocios que necesitan saber qué queda sin ir a contar a la bodega.'],
+        ],
+      },
+      {
         titulo: 'Para quién es',
         texto:
           'Restaurantes, academias, tiendas, consultorios y salones de Facatativá, Madrid, Mosquera, Funza y el resto de la Sabana de Occidente. Como todo se hace por WhatsApp y videollamada, también trabajamos con negocios de cualquier parte de Colombia.',
       },
     ],
     preguntas: [
+      ['¿Cuánto cuesta un software a la medida?', 'Depende de las piezas que necesites. En la página de precios hay ejemplos en pesos, con el pago único y la mensualidad por separado.'],
       ['¿Hacen páginas web?', 'Nuestro trabajo son las apps que ordenan un negocio por dentro: pedidos, pagos, citas, inventario e inscripciones.'],
       ['¿Tengo que saber de tecnología?', 'No. Tú nos explicas cómo trabajas hoy y nosotros lo convertimos en algo fácil de usar desde el celular.'],
       ['¿Son la marca de impresoras 3D?', 'No. Creality fabrica impresoras 3D. Nosotros somos CReality Software y hacemos apps a la medida en Colombia.'],
