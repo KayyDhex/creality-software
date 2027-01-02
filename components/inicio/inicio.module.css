@@ -93,6 +93,27 @@
 .s5 .agente .glo:nth-of-type(3){transition-delay:1.7s}
 .s5 .agente .glo:nth-of-type(4){transition-delay:2.2s}
 
+/* cuánto se te va */
+.evalua{background:var(--ci);padding:clamp(72px,9vw,120px) 0}
+.ancho{max-width:1240px;margin:0 auto;padding:0 var(--g);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:40px clamp(40px,7vw,100px);align-items:center}
+.pregunta{border:0;margin:30px 0 0;padding:0}
+.pregunta legend,.valor{font-weight:700;font-size:19px;line-height:1.35}
+.pregunta legend{padding:0;text-wrap:balance;margin-bottom:12px}
+.pregunta div{display:flex;flex-wrap:wrap;gap:8px}
+.pregunta label{position:relative;display:flex;align-items:center;min-height:48px;padding:0 16px;border:2px solid #5c7499;border-radius:12px;font-weight:700;font-size:16px;cursor:pointer;transition:background .2s,color .2s}
+.pregunta label:has(:checked){background:var(--az);border-color:var(--az);color:#fff}
+.pregunta label:has(:focus-visible){outline:3px solid var(--az);outline-offset:3px}
+.pregunta input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.valor{display:block;margin-top:30px}
+.valor input{display:block;width:100%;max-width:260px;min-height:56px;margin-top:12px;padding:0 16px;border:2px solid #5c7499;border-radius:12px;background:#fff;color:inherit;font:inherit;font-size:22px;font-variant-numeric:tabular-nums}
+.valor input::placeholder{color:#5c7499;opacity:1}
+.resultado{background:var(--az);color:#fff;border-radius:24px;padding:32px;min-height:340px;display:flex;flex-direction:column;justify-content:center;gap:24px}
+.resultado h3{font-size:30px;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:12px}
+.resultado strong{display:block;margin:6px 0;font-weight:900;font-stretch:75%;font-size:clamp(50px,5.4vw,72px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.resultado .contra{margin-top:20px;padding-top:20px;border-top:1px solid #5c7499}
+.resultado small{display:block;margin-top:14px;font-size:15px;line-height:1.4;color:#dbe6f3}
+.espera{font-size:21px;font-weight:600;text-wrap:balance}
+
 /* ármala */
 .arma{background:var(--az);color:#fff;padding:clamp(88px,10vw,132px) 0 clamp(64px,8vw,104px)}
 .frase{margin-bottom:12px}
@@ -148,6 +169,8 @@
 .dos .aviso{margin-top:14px;font-size:16px;font-weight:600}
 
 @media(max-width:820px){
+.ancho{grid-template-columns:minmax(0,1fr);gap:32px}
+.resultado{min-height:0;padding:26px 22px}
 .modo{grid-template-columns:1fr}
 .rej{grid-template-columns:1fr;gap:36px;justify-items:center}
 .rej>div:first-child{width:100%}
