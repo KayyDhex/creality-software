@@ -88,9 +88,10 @@ export const MENSAJE_GENERAL = 'Hola, vi su página y quiero una app para mi neg
 /** Para proyectos que no caben en el armador; distinto del general para reconocerlos al recibirlos. */
 export const MENSAJE_GRANDE = 'Hola, vi su página y tengo algo más grande en mente. ¿Revisamos mi caso?'
 
-/** El agente es opcional: el mensaje solo lo menciona si lo eligieron. */
-export function mensaje(negocio: string, dolor: string, piezas: Pieza[], conAgente = false): string {
-  const saludo = `Hola, tengo ${negocio} y quiero dejar de ${dolor}.`
+/** El agente es opcional: el mensaje solo lo menciona si lo eligieron. `alMes` es lo que calculó en la evaluación. */
+export function mensaje(negocio: string, dolor: string, piezas: Pieza[], conAgente = false, alMes = 0): string {
+  const perdida = alMes ? ` Calculé que se me van unos ${pesos(alMes)} al mes en ventas.` : ''
+  const saludo = `Hola, tengo ${negocio} y quiero dejar de ${dolor}.${perdida}`
   const agente = conAgente ? ' También me interesa el agente.' : ''
   if (!cotizar(piezas)) return `${saludo}${agente} ¿Me ayudan?`
   return `${saludo} Armé una app con ${enLista(piezas.map(p => PIEZAS[p].toLowerCase()))}.${agente} ¿Me dan el precio cerrado?`

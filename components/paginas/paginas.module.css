@@ -1,0 +1,74 @@
+.portada{background:var(--ci);padding:clamp(128px,13vw,184px) 0 clamp(56px,7vw,96px)}
+.ancho{max-width:1240px;margin:0 auto;padding:0 var(--g)}
+.miga{font-size:16px;font-weight:600;margin-bottom:18px}
+.miga a{color:inherit}
+.portada h1{max-width:17em}
+.portada p.intro{margin-top:20px;font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:34em;text-wrap:pretty}
+.botones{display:flex;flex-wrap:wrap;gap:16px 26px;align-items:center;margin-top:30px}
+.botones a:last-child{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+.precio{background:var(--az);color:#fff;padding:clamp(48px,5vw,72px) 0}
+.precio h2{font-size:clamp(26px,2.6vw,36px)}
+.cifras{display:flex;flex-wrap:wrap;gap:22px 64px;margin:26px 0 0}
+.cifras dt{font-weight:600}
+.cifras dd{margin:4px 0 0;font-weight:900;font-stretch:75%;font-size:clamp(34px,3.9vw,56px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.precio p{margin-top:24px;color:#dbe6f3;max-width:40em}
+.tabla{width:100%;border-collapse:collapse;margin-top:26px;text-align:left}
+.tabla th,.tabla td{padding:16px 16px 16px 0;border-top:1px solid #5c7499;vertical-align:top}
+.tabla thead th{border:0;padding-top:0;font-weight:600;color:#dbe6f3}
+.tabla a{color:inherit;font-weight:750;text-decoration:underline;text-underline-offset:4px}
+.tabla small{display:block;font-size:16px;font-weight:450;color:#dbe6f3}
+.tabla td{font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.cuerpo{padding-block:clamp(56px,7vw,96px);display:grid;gap:clamp(56px,6vw,88px)}
+.cuerpo h2{font-size:clamp(28px,3vw,42px);max-width:18em}
+.cuerpo section>p{margin-top:18px;font-size:20px;max-width:36em;text-wrap:pretty}
+.puntos{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:30px 48px}
+.puntos h3{font-size:21px;font-weight:750;line-height:1.25}
+.puntos p{margin-top:6px;max-width:28em}
+.preguntas{margin:26px 0 0;max-width:46em}
+.preguntas dt{font-size:20px;font-weight:750;padding-top:18px;border-top:1px solid #c5d3e2}
+.preguntas dd{margin:6px 0 20px}
+
+.enlaces{padding:clamp(56px,6vw,88px) 0;background:#fff}
+.enlaces h2{font-size:clamp(28px,3vw,42px)}
+.enlaces p{margin-top:16px;font-size:20px;max-width:36em;text-wrap:pretty}
+.enlaces ul{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,42vw),1fr));gap:36px clamp(16px,2.6vw,36px)}
+.enlaces a{display:block;color:inherit;font-size:20px;line-height:1.3;font-weight:700;text-decoration:none}
+.enlaces svg{display:block;width:100%;height:auto;padding:22px 12% 0;background:var(--ci);border-bottom:6px solid var(--az);border-radius:16px 16px 0 0;transition:padding .35s cubic-bezier(.2,1.1,.4,1)}
+.enlaces a:hover svg{padding:6px 9% 0}
+.enlaces a span{display:block;margin-top:12px}
+.enlaces a:hover span{text-decoration:underline;text-underline-offset:4px}
+.cierre p{max-width:30em}
+
+@media(max-width:560px){
+.tabla th,.tabla td{padding-right:10px}
+.tabla thead th{font-size:15px}
+}
+.precio p a,.miga a{text-decoration:underline;text-underline-offset:4px}
+.mas a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+
+/* La escena se para sobre la franja azul que sigue: esa es la calle. */
+.conEscena{padding-bottom:0;overflow:hidden}
+.conEscena>.ancho{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px clamp(32px,5vw,80px);align-items:end}
+.conEscena>.ancho>div:first-child{align-self:center;padding-bottom:clamp(40px,5vw,72px)}
+.conEscena h1{font-size:clamp(33px,4vw,56px)}
+.conPueblo>.ancho{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.escena{min-width:0}
+.conLocal{display:flex;align-items:center;gap:18px}
+.conLocal svg{flex:none;width:84px;height:auto;padding:8px 8px 0;border-radius:12px;background:var(--ci)}
+.alLado{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(36px,6vw,96px);align-items:center}
+.cuerpo .alLado p{margin-top:18px;font-size:20px;max-width:36em;text-wrap:pretty}
+@media(max-width:820px){
+.conEscena>.ancho,.conPueblo>.ancho,.alLado{grid-template-columns:minmax(0,1fr)}
+.conEscena>.ancho>div:first-child{padding-bottom:0}
+.enlaces a{font-size:17px}
+.conLocal svg{width:58px;padding:5px 5px 0}
+.conLocal{gap:12px}
+}
+@media(max-width:560px){
+.conLocal{display:block}
+.conLocal svg{margin-bottom:8px}
+.tabla td:last-child{white-space:normal;padding-right:0}
+}
+@media(max-width:360px){.tabla{font-size:16px}.tabla th,.tabla td{padding-right:8px}.tabla small{font-size:14px}}

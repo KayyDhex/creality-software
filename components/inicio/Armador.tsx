@@ -3,7 +3,9 @@ import { useRef, useState } from 'react'
 import {
   AGENTE, DOLORES, MENSAJE_GENERAL, NEGOCIOS, OTRO_NEGOCIO, PIEZAS, TODO_A_MANO, WHATSAPP_VISIBLE, cotizar, enlaceWhatsApp, mensaje, pesos, type Pieza,
 } from '@/lib/cotizador'
+import { estimar, type Perdida } from '@/lib/evaluacion'
 import AppDePrueba from './AppDePrueba'
+import Evaluacion from './Evaluacion'
 import s from './inicio.module.css'
 
 const ICONOS: Record<Pieza, string> = {
@@ -58,15 +60,23 @@ export default function Armador({ children }: { children: React.ReactNode }) {
   const [piezas, setPiezas] = useState<Pieza[]>(NEGOCIOS['un restaurante'].piezas)
   const [nueva, setNueva] = useState<Pieza | null>(null)
   const [conAgente, setConAgente] = useState(false)
+  const [perdida, setPerdida] = useState<Perdida | null>(null)
+  const [valor, setValor] = useState(0)
+  /** Si el negocio se eligió en la evaluación, el campo de abajo no debe llevarse la pantalla. */
+  const [enfocar, setEnfocar] = useState(true)
   const telefono = useRef<HTMLDivElement>(null)
 
   const cotizacion = cotizar(piezas, conAgente)
   const otro = negocio === OTRO_NEGOCIO
   const nombre = otro ? propio.trim() || 'un negocio' : negocio
+  const estimado = estimar(perdida, valor)
+  // Una idea todavía no tiene ventas que perder, aunque haya respondido antes por otro negocio.
+  const alMes = negocio === 'una idea personal' ? 0 : estimado?.alMes
   // El restaurante es solo el ejemplo inicial: nadie lo envía si no lo eligió.
-  const texto = tocado ? mensaje(nombre, dolor, piezas, conAgente) : MENSAJE_GENERAL
+  const texto = tocado ? mensaje(nombre, dolor, piezas, conAgente, alMes) : MENSAJE_GENERAL
 
-  const elegirNegocio = (valor: string) => {
+  const elegirNegocio = (valor: string, desdeArmador = true) => {
+    setEnfocar(desdeArmador)
     const propias = NEGOCIOS[valor].piezas
     setTocado(true)
     setNegocio(valor)
@@ -105,6 +115,16 @@ export default function Armador({ children }: { children: React.ReactNode }) {
 
   return (
     <>
+      <Evaluacion
+        negocio={tocado ? negocio : ''}
+        piezas={piezas}
+        perdida={perdida}
+        valor={valor}
+        estimado={estimado}
+        alNegocio={n => elegirNegocio(n, false)}
+        alPerdida={setPerdida}
+        alValor={setValor}
+      />
       <section id="arma" className={s.arma} data-fondo="oscuro" data-sin-boton="">
         <div className={s.rej}>
           <div>
@@ -119,7 +139,7 @@ export default function Armador({ children }: { children: React.ReactNode }) {
                     aria-label="Escribe tu negocio"
                     placeholder="una ferretería"
                     maxLength={40}
-                    autoFocus
+                    autoFocus={enfocar}
                     value={propio}
                     onChange={e => setPropio(e.target.value)}
                   />{' '}

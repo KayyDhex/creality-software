@@ -1,4 +1,5 @@
 import type { Post } from '@/lib/posts'
+import { Portada } from '@/components/dibujos/Articulo'
 import TagBadge from './TagBadge'
 
 function fmt(d: string) {
@@ -15,14 +16,15 @@ export default function PostHeader({ post }: { post: Post }) {
         {post.title}
       </h1>
       {post.excerpt && (
-        <p style={{ fontSize: 18, color: 'rgba(255,255,255,0.55)', lineHeight: 1.65, marginBottom: 24 }}>{post.excerpt}</p>
+        <p style={{ fontSize: 18, color: 'rgba(255,255,255,0.85)', lineHeight: 1.65, marginBottom: 24 }}>{post.excerpt}</p>
       )}
-      <div className="flex items-center gap-4 text-sm" style={{ color: 'rgba(255,255,255,0.35)' }}>
+      <div className="flex items-center gap-4 text-sm" style={{ color: 'rgba(255,255,255,0.7)' }}>
         <span>{post.author}</span>
         <span>·</span>
         {post.published_at && <span>{fmt(post.published_at)}</span>}
         {post.reading_time && <><span>·</span><span>{post.reading_time} min de lectura</span></>}
       </div>
+      {!post.cover_image && <div className="mt-8"><Portada slug={post.slug} /></div>}
       {post.cover_image && (
         <img src={post.cover_image} alt={post.title}
           className="w-full rounded-2xl mt-8 object-cover" style={{ maxHeight: 400 }} />

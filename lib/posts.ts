@@ -1,3 +1,4 @@
+import { ARTICULOS } from '@/lib/articulos'
 import { supabase } from '@/lib/supabase'
 
 export type Post = {
@@ -14,7 +15,14 @@ export type Post = {
   created_at?: string
 }
 
+/** Los artículos del código y los de la base, del más nuevo al más viejo. */
 export async function getAllPosts(): Promise<Post[]> {
+  const propios = new Set(ARTICULOS.map(a => a.slug))
+  const deLaBase = (await postsDeLaBase()).filter(p => !propios.has(p.slug))
+  return [...ARTICULOS, ...deLaBase].sort((a, b) => (b.published_at ?? '').localeCompare(a.published_at ?? ''))
+}
+
+async function postsDeLaBase(): Promise<Post[]> {
   if (!supabase) return []
   const { data, error } = await supabase
     .from('posts')
@@ -26,6 +34,8 @@ export async function getAllPosts(): Promise<Post[]> {
 }
 
 export async function getPostBySlug(slug: string): Promise<Post | null> {
+  const propio = ARTICULOS.find(a => a.slug === slug)
+  if (propio) return propio
   if (!supabase) return null
   const { data, error } = await supabase
     .from('posts')
