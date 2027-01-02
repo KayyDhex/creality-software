@@ -135,7 +135,8 @@
 .modo label:has(:focus-visible){outline:3px solid var(--am);outline-offset:3px}
 .modo input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--az)}
 .modo input:focus-visible{outline:0}
-.modo b{display:block;font-size:17px;font-weight:700}
+.modo b,.modo strong{display:block;font-size:17px;font-weight:700}
+.modo strong{margin-top:6px;font-size:16px}
 .pre{border-top:1px solid #5c7499;padding-top:26px;display:grid;grid-template-columns:auto auto 1fr;gap:12px 36px;align-items:end}
 .pre b{display:block;font-weight:900;font-stretch:75%;font-size:clamp(38px,3.9vw,56px);line-height:.95;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .pre span{font-weight:600}
